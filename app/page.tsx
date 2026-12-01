@@ -58,18 +58,18 @@ export default function Page() {
               <p className="mt-4 max-w-xl text-[15px] leading-7 text-[#625d54]">
                 Our stories invite children to explore new ideas, connect with memorable characters, and discover the joy of reading.
               </p>
-              <div className="mt-7 divide-y divide-[#e5dfd5]">
+              <div className="mt-7 grid gap-3 sm:grid-cols-2">
                 {[
                   { number: '01', title: 'Courage & Confidence', text: 'Follow characters who face challenges, make choices, and learn to believe in themselves.' },
                   { number: '02', title: 'Kindness & Friendship', text: 'Discover the importance of empathy, helping others, and building meaningful friendships.' },
                   { number: '03', title: 'Imagination & Curiosity', text: 'Explore imaginative adventures that encourage children to ask questions and discover new possibilities.' },
                   { number: '04', title: 'A Love for Reading', text: 'Enjoy engaging stories that make reading a rewarding experience for children and families.' },
-                ].map((item) => (
-                  <div key={item.number} className="flex gap-4 py-4 first:pt-0 sm:gap-5">
-                    <span aria-hidden="true" className="pt-0.5 text-sm font-semibold tabular-nums text-[#b68116]">{item.number}</span>
+                ].map((item, i) => (
+                  <div key={item.number} className={`relative isolate overflow-hidden rounded-2xl p-5 ${i === 1 || i === 2 ? "bg-[#2E2921] text-[#fffdf6]" : "bg-[#f8f5eb] text-[#211e19]"}`}>
+                    <span aria-hidden="true" className={`pointer-events-none absolute -right-12 -top-14 -z-10 h-32 w-32 rounded-full border-[18px] ${i === 1 || i === 2 ? "border-[#F4C542]/20" : "border-[#F5DD82]/70"}`} />
                     <div className="min-w-0">
-                      <h3 className="font-serif text-[1.05rem] font-semibold leading-snug text-[#211e19] sm:text-[1.15rem]">{item.title}</h3>
-                      <p className="mt-1.5 max-w-md text-sm leading-6 text-[#625d54]">{item.text}</p>
+                      <h3 className="font-serif text-[1.05rem] font-semibold leading-snug sm:text-[1.15rem]">{item.title}</h3>
+                      <p className={`mt-2 text-sm leading-6 ${i === 1 || i === 2 ? "text-[#ede6d8]" : "text-[#504b43]"}`}>{item.text}</p>
                     </div>
                   </div>
                 ))}
