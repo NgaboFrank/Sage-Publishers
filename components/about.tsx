@@ -26,16 +26,14 @@ export function About() {
           </div>
         </Reveal>
         <Reveal delay={0.1}>
-          <div className="relative mx-auto w-full max-w-xl pb-[9%] pl-[9%] pr-[2%]">
-            <div aria-hidden="true" className="absolute bottom-0 left-0 h-[85%] w-[98%] -rotate-12 rounded-[48%_52%_46%_54%] bg-[#FFE36A]" />
-            <div className="relative flex min-h-[340px] flex-col justify-center rounded-[48%] bg-[#2E2921] px-[12%] py-16 text-center sm:aspect-square sm:min-h-0 sm:px-[14%] sm:py-12">
-            <h3 className="font-serif text-[1.35rem] leading-tight text-[#fffdf6] sm:text-[1.65rem]">
+          <div className="relative isolate mx-auto w-full max-w-xl overflow-hidden rounded-3xl bg-[#2E2921] p-8 text-[#fffdf6] sm:p-10 lg:p-12">
+            <span aria-hidden="true" className="pointer-events-none absolute -bottom-24 -right-14 -z-10 h-56 w-56 rounded-full border-[30px] border-[#F4C542]/20" />
+            <h3 className="font-serif text-2xl font-semibold leading-snug sm:text-[1.8rem]">
               Stories that stay with you.
             </h3>
-            <p className="mt-4 text-sm leading-6 text-[#e1ebe3]">
+            <p className="mt-5 text-[15px] leading-7 text-[#ede6d8]">
               Our books bring imagination and learning together through memorable characters, thoughtful storytelling, and illustrations that invite children to explore. Created for families, classrooms, and curious young minds, each story encourages kindness, courage, friendship, and the joy of discovering something new.
             </p>
-            </div>
           </div>
         </Reveal>
       </div>
