@@ -72,7 +72,12 @@ export function Hero() {
   return (
     <section id="top" aria-label="Featured books" className="bg-white pb-14 sm:pb-20">
       <div id="featured-books" className="mx-auto max-w-7xl scroll-mt-24 px-5 pt-28 sm:px-8 sm:pt-32">
-        <div className="mx-auto mb-10 flex max-w-5xl flex-col items-center px-2 py-12 text-center sm:mb-14 sm:py-20 lg:py-24">
+        <div className="relative isolate mx-auto mb-10 flex max-w-5xl flex-col items-center px-2 py-12 text-center sm:mb-14 sm:py-20 lg:py-24">
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
+            <div className="absolute right-[3%] top-[8%] h-12 w-12 rotate-[18deg] rounded-2xl border border-[#D4A017]/35 motion-safe:animate-[sageFloat_7s_ease-in-out_infinite] sm:h-16 sm:w-16" />
+            <div className="absolute bottom-[12%] left-[3%] h-10 w-10 -rotate-12 rounded-xl bg-gradient-to-br from-[#F4C542]/40 to-[#F4C542]/10 motion-safe:animate-[sageFloat_9s_ease-in-out_infinite_reverse] sm:h-14 sm:w-14" />
+          </div>
+          <style jsx>{`@keyframes sageFloat { 0%, 100% { translate: 0 0; } 50% { translate: 0 -16px; } }`}</style>
           <h1 className={`${bannerFont.className} max-w-4xl text-[clamp(2.5rem,6.5vw,5.5rem)] font-extrabold leading-[1.12] tracking-[-0.045em] text-[#211e19]`}>A new story<br className="hidden sm:block" /> <span className="!text-[#F4C542]" style={{ color: "#F4C542" }}>starts here.</span></h1>
           <p className={`${bannerFont.className} mt-6 max-w-2xl text-base font-normal leading-relaxed text-[#625d54] sm:text-lg`}>Discover beautifully illustrated books that spark imagination and make every reading moment special.</p>
           <div className="mt-8">
