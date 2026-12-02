@@ -84,10 +84,10 @@ export function Hero() {
           <div className="mt-8">
             <Link href="/new-books" className="inline-flex min-h-12 items-center justify-center rounded-lg bg-[#F4C542] px-6 text-sm font-semibold text-[#211e19] transition-colors hover:bg-[#e9b72d]">New Books <span aria-hidden="true" className="ml-2">↗</span></Link>
           </div>
-          <button type="button" aria-label="Scroll to our books" onClick={() => document.getElementById('our-books-list')?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' })} className="mt-8 flex h-10 w-6 items-start justify-center rounded-full border-2 border-neutral-300 pt-2 transition-colors hover:border-[#D4A017] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-yellow-500">
-            <span aria-hidden="true" className="h-2 w-1 rounded-full bg-neutral-400 motion-safe:animate-[sageScroll_1.8s_ease-in-out_infinite]" />
+          <button type="button" aria-label="Scroll to our books" onClick={() => document.getElementById('our-books-list')?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' })} className="sage-scroll-mouse mt-8 flex h-10 w-6 items-start justify-center rounded-full border-2 border-neutral-300 pt-2 transition-colors hover:border-[#D4A017] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-yellow-500">
+            <span aria-hidden="true" className="h-2 w-1 rounded-full bg-neutral-400 sage-scroll-wheel" />
           </button>
-          <style jsx global>{`@keyframes sageScroll { 0% { transform: translateY(0); opacity: 1; } 75%, 100% { transform: translateY(12px); opacity: 0; } }`}</style>
+          <style jsx global>{`@keyframes sageMouseBounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(9px); } } @keyframes sageScroll { 0% { transform: translateY(0); opacity: 1; } 80%, 100% { transform: translateY(12px); opacity: 0; } } @media (prefers-reduced-motion: no-preference) { .sage-scroll-mouse { animation: sageMouseBounce 1.8s ease-in-out infinite; } .sage-scroll-wheel { animation: sageScroll 1.8s ease-in-out infinite; } }`}</style>
         </div>
         <p id="our-books-list" className="scroll-mt-28 our-books-label mb-6 font-[cursive] text-2xl font-bold text-[#D4A017] sm:mb-8 sm:text-[1.75rem]">Our Books</p>
         <div className="grid gap-5 md:grid-cols-2 lg:gap-6">
