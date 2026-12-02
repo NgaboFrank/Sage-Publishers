@@ -12,6 +12,8 @@ export async function POST(request: NextRequest) {
     const phone = String(body.phone || '').trim()
     const bookId = String(body.bookId || '').trim()
     const requestedAmount = Number(body.amount)
+    const quantity = Number(body.quantity ?? 1)
+    if (!Number.isSafeInteger(quantity) || quantity < 1 || quantity > 100) return NextResponse.json({ error: "Quantity must be between 1 and 100." }, { status:400 })
 
     if (!name || !email || !phone) return NextResponse.json({ error:'Please provide your name, email and phone number.' }, { status:400 })
 
@@ -21,7 +23,7 @@ export async function POST(request: NextRequest) {
       const books = await supabaseAdmin<Array<{id:string;title:string;price:number;currency:string}>>(`books?select=id,title,price,currency&id=eq.${encodeURIComponent(bookId)}&published=eq.true&limit=1`)
       book = books[0] || null
       if (!book) return NextResponse.json({ error:'The selected book is no longer available.' }, { status:400 })
-      amount = Number(book.price)
+      amount = Number(book.price) * quantity
     }
 
     if (!amount || amount <= 0) return NextResponse.json({ error:'Please select a book or provide a valid amount.' }, { status:400 })
@@ -46,7 +48,7 @@ export async function POST(request: NextRequest) {
     const parts = name.split(/\s+/)
     const firstName = parts.shift() || name
     const lastName = parts.join(' ') || ''
-    const description = book ? `Sage Publishers - ${book.title}` : 'Payment to Sage Publishers'
+    const description = book ? `Sage Publishers - ${book.title} (x${quantity})` : 'Payment to Sage Publishers'
 
     const orderResponse = await fetch(`${PESAPAL_API}/Transactions/SubmitOrderRequest`, { method:'POST', headers:{Accept:'application/json','Content-Type':'application/json',Authorization:`Bearer ${token}`}, body:JSON.stringify({ id:merchantReference, currency:book?.currency || 'RWF', amount, description, callback_url:'https://sagepublishersltd.com/payment/result', cancellation_url:'https://sagepublishersltd.com/payment', notification_id:PESAPAL_IPN_ID, redirect_mode:'TOP_WINDOW', billing_address:{email_address:email,phone_number:phone,country_code:'RW',first_name:firstName,middle_name:'',last_name:lastName,line_1:'',line_2:'',city:'Kigali',state:'',postal_code:'',zip_code:''} }), cache:'no-store' })
     const orderData = await orderResponse.json()
