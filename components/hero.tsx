@@ -84,8 +84,12 @@ export function Hero() {
           <div className="mt-8">
             <Link href="/new-books" className="inline-flex min-h-12 items-center justify-center rounded-lg bg-[#F4C542] px-6 text-sm font-semibold text-[#211e19] transition-colors hover:bg-[#e9b72d]">New Books <span aria-hidden="true" className="ml-2">↗</span></Link>
           </div>
+          <button type="button" aria-label="Scroll to our books" onClick={() => document.getElementById('our-books-list')?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' })} className="mt-8 flex h-10 w-6 items-start justify-center rounded-full border-2 border-neutral-300 pt-2 transition-colors hover:border-[#D4A017] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-yellow-500">
+            <span aria-hidden="true" className="h-2 w-1 rounded-full bg-neutral-400 motion-safe:animate-[sageScroll_1.8s_ease-in-out_infinite]" />
+          </button>
+          <style jsx global>{`@keyframes sageScroll { 0% { transform: translateY(0); opacity: 1; } 75%, 100% { transform: translateY(12px); opacity: 0; } }`}</style>
         </div>
-        <p className="our-books-label mb-6 font-[cursive] text-2xl font-bold text-[#D4A017] sm:mb-8 sm:text-[1.75rem]">Our Books</p>
+        <p id="our-books-list" className="scroll-mt-28 our-books-label mb-6 font-[cursive] text-2xl font-bold text-[#D4A017] sm:mb-8 sm:text-[1.75rem]">Our Books</p>
         <div className="grid gap-5 md:grid-cols-2 lg:gap-6">
           {slides.map((book, index) => (
             <article key={book.image} className="grid min-h-[340px] grid-cols-1 gap-4 sm:grid-cols-[minmax(0,1fr)_minmax(0,48%)] overflow-hidden rounded-2xl border border-[#e8e4dc] bg-white p-5 shadow-[0_4px_22px_rgba(28,25,20,0.045)] sm:p-7">
