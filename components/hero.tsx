@@ -6,7 +6,7 @@ import { Poppins } from 'next/font/google'
 import { useEffect, useState } from 'react'
 import { ArrowUpRight, X } from 'lucide-react'
 
-const bannerFont = Poppins({ subsets: ['latin'], weight: ['400', '500', '600', '700'], display: 'swap' })
+const bannerFont = Poppins({ subsets: ['latin'], weight: ['400', '500', '600', '700', '800'], display: 'swap' })
 
 const slides = [
   {
@@ -73,8 +73,8 @@ export function Hero() {
     <section id="top" aria-label="Featured books" className="bg-white pb-14 sm:pb-20">
       <div id="featured-books" className="mx-auto max-w-7xl scroll-mt-24 px-5 pt-28 sm:px-8 sm:pt-32">
         <div className="mb-3 rounded-2xl border border-[#e8e4dc] bg-[#f8f5ef] px-5 py-4 shadow-[0_5px_18px_rgba(36,31,22,0.04)] sm:px-7 sm:py-5">
-          <h1 className={`${bannerFont.className} text-[1.35rem] font-bold leading-[1.3] tracking-[-0.035em] text-[#211e19] sm:text-[1.55rem]`}>A new story starts here.</h1>
-          <p className={`${bannerFont.className} mt-2 max-w-2xl text-[13px] font-normal leading-[1.7] tracking-[-0.015em] text-[#625d54] sm:text-[14px]`}>Discover beautifully illustrated books that spark imagination and make every reading moment special.</p>
+          <h1 className={`${bannerFont.className} text-[clamp(2rem,5vw,4.5rem)] font-extrabold leading-[1.1] tracking-[-0.045em] text-[#211e19]`}>A new story starts here.</h1>
+          <p className={`${bannerFont.className} mt-3 max-w-2xl text-[15px] font-normal leading-[1.7] tracking-[-0.015em] text-[#625d54] sm:text-[17px]`}>Discover beautifully illustrated books that spark imagination and make every reading moment special.</p>
           <div className="mt-3">
             <Link href="/new-books" className="inline-flex min-h-9 items-center rounded-lg bg-[#F4C542] px-4 text-sm font-semibold text-[#211e19] transition-colors hover:bg-[#e9b72d]">New Books <span aria-hidden="true" className="ml-2">↗</span></Link>
           </div>
