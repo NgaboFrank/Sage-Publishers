@@ -72,11 +72,11 @@ export function Hero() {
   return (
     <section id="top" aria-label="Featured books" className="bg-white pb-14 sm:pb-20">
       <div id="featured-books" className="mx-auto max-w-7xl scroll-mt-24 px-5 pt-28 sm:px-8 sm:pt-32">
-        <div className="mb-3 rounded-2xl border border-[#e8e4dc] bg-[#f8f5ef] px-5 py-4 shadow-[0_5px_18px_rgba(36,31,22,0.04)] sm:px-7 sm:py-5">
-          <h1 className={`${bannerFont.className} text-[clamp(2rem,5vw,4.5rem)] font-extrabold leading-[1.1] tracking-[-0.045em] text-[#211e19]`}>A new story starts here.</h1>
-          <p className={`${bannerFont.className} mt-3 max-w-2xl text-[15px] font-normal leading-[1.7] tracking-[-0.015em] text-[#625d54] sm:text-[17px]`}>Discover beautifully illustrated books that spark imagination and make every reading moment special.</p>
-          <div className="mt-3">
-            <Link href="/new-books" className="inline-flex min-h-9 items-center rounded-lg bg-[#F4C542] px-4 text-sm font-semibold text-[#211e19] transition-colors hover:bg-[#e9b72d]">New Books <span aria-hidden="true" className="ml-2">↗</span></Link>
+        <div className="mx-auto mb-10 flex max-w-5xl flex-col items-center px-2 py-12 text-center sm:mb-14 sm:py-20 lg:py-24">
+          <h1 className={`${bannerFont.className} max-w-4xl text-[clamp(2.5rem,6.5vw,5.5rem)] font-extrabold leading-[1.12] tracking-[-0.045em] text-[#211e19]`}>A new story<br className="hidden sm:block" /> <span className="text-[#D4A017]">starts here.</span></h1>
+          <p className={`${bannerFont.className} mt-6 max-w-2xl text-base font-normal leading-relaxed text-[#625d54] sm:text-lg`}>Discover beautifully illustrated books that spark imagination and make every reading moment special.</p>
+          <div className="mt-8">
+            <Link href="/new-books" className="inline-flex min-h-12 items-center justify-center rounded-lg bg-[#F4C542] px-6 text-sm font-semibold text-[#211e19] transition-colors hover:bg-[#e9b72d]">New Books <span aria-hidden="true" className="ml-2">↗</span></Link>
           </div>
         </div>
         <p className="our-books-label mb-6 font-[cursive] text-2xl font-bold text-[#D4A017] sm:mb-8 sm:text-[1.75rem]">Our Books</p>
