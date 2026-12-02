@@ -76,8 +76,7 @@ export function Hero() {
           <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
             <div className="absolute right-[3%] top-[8%] h-12 w-12 rotate-[18deg] rounded-2xl border border-[#D4A017]/35 motion-safe:animate-[sageFloat_7s_ease-in-out_infinite] sm:h-16 sm:w-16" />
             <div className="absolute bottom-[12%] left-[3%] h-10 w-10 -rotate-12 rounded-xl bg-gradient-to-br from-[#F4C542]/40 to-[#F4C542]/10 motion-safe:animate-[sageFloat_9s_ease-in-out_infinite_reverse] sm:h-14 sm:w-14" />
-            <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" strokeWidth="1.6" className="absolute left-[4%] top-[15%] hidden h-14 w-14 text-[#D4A017]/35 motion-safe:animate-[sageFloat_8s_ease-in-out_infinite] md:block" aria-hidden="true"><path d="M32 17C23 10 13 10 5 14v33c10-4 19-3 27 4 8-7 17-8 27-4V14c-8-4-18-4-27 3Z"/><path d="M32 17v34M12 23c6-1 10 0 15 3M37 26c5-3 9-4 15-3M12 31c6-1 10 0 15 3M37 34c5-3 9-4 15-3"/></svg>
-            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="1.5" className="absolute bottom-[15%] right-[5%] hidden h-12 w-12 text-[#D4A017]/40 motion-safe:animate-[sageFloat_6s_ease-in-out_infinite_reverse] md:block" aria-hidden="true"><path d="M24 3c2 13 8 19 21 21-13 2-19 8-21 21C22 32 16 26 3 24 16 22 22 16 24 3Z"/><path d="M40 3v10M35 8h10"/></svg>
+            
           </div>
           <style jsx>{`@keyframes sageFloat { 0%, 100% { translate: 0 0; } 50% { translate: 0 -16px; } }`}</style>
           <h1 className={`${bannerFont.className} max-w-4xl text-[clamp(2.5rem,6.5vw,5.5rem)] font-extrabold leading-[1.12] tracking-[-0.045em] text-[#211e19]`}>A new story<br className="hidden sm:block" /> <span className="!text-[#F4C542]" style={{ color: "#F4C542" }}>starts here.</span></h1>
