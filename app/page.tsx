@@ -26,10 +26,10 @@ export default function Page() {
         <About />
         <section aria-labelledby="gallery-preview-heading" className="bg-white py-14 sm:py-20">
           <div className="mx-auto max-w-7xl px-5 md:px-8">
-            <div className="mx-auto max-w-2xl text-center">
-              <p className="font-[cursive] text-[1.4rem] font-bold normal-case tracking-normal text-[#D4A017] sm:text-[1.65rem]">From Our Gallery</p>
-              <h2 id="gallery-preview-heading" className="mt-3 font-serif text-[1.8rem] font-semibold leading-tight tracking-tight text-[#211e19] sm:text-[2.25rem]">A glimpse inside the story</h2>
-              <p className="mt-4 text-base leading-relaxed text-neutral-700">Explore the characters and illustrated moments that bring The Breeze of the Forest to life.</p>
+            <div className="mx-auto max-w-4xl text-center">
+              <span className="inline-flex items-center gap-2 rounded-full border border-[#e5dfd2] bg-white px-4 py-2 text-xs font-medium"><span aria-hidden="true" className="h-2 w-2 rounded-full bg-[#D4A017]" />From Our Gallery</span>
+              <h2 id="gallery-preview-heading" className="mt-8 text-[clamp(2.5rem,6vw,5rem)] font-extrabold leading-[1.12] tracking-[-0.045em] text-[#211e19]">A glimpse inside<br className="hidden sm:block" /> <span className="font-[cursive] italic text-[#B8860B]">the story.</span></h2>
+              <p className="mx-auto mt-7 max-w-2xl text-base leading-8 text-neutral-600 sm:text-lg">Explore the characters and illustrated moments that bring The Breeze of the Forest to life.</p>
             </div>
             <div className="mt-9 grid gap-5 sm:grid-cols-3">
               {[
