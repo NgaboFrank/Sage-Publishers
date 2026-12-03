@@ -46,7 +46,7 @@ export default function Page() {
               ))}
             </div>
             <div className="mt-9 text-center">
-              <Link href="/gallery" className="inline-flex min-h-12 items-center justify-center rounded-full bg-[#F4C542] px-8 py-3 text-sm font-semibold text-black transition-colors hover:bg-[#E9B72D] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yellow-500">View the Gallery <span aria-hidden="true" className="ml-2">↗</span></Link>
+              <Link href="/gallery" className="inline-flex items-center gap-2 rounded-full border border-[#e5dfd2] bg-white px-4 py-2 text-xs font-medium text-[#211e19] transition-colors hover:bg-[#faf7f1] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yellow-500"><span aria-hidden="true" className="h-2 w-2 rounded-full bg-[#D4A017]" />View the Gallery</Link>
             </div>
           </div>
         </section>
