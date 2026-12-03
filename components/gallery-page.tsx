@@ -82,7 +82,7 @@ export function GalleryPage() {
         <div className="mx-auto max-w-2xl text-center">
           <Reveal>
             <span className="font-[cursive] text-2xl font-bold text-[#D4A017] sm:text-3xl">Sage Publishers</span>
-            <h2 className="mt-4 font-serif text-4xl font-semibold leading-tight text-balance text-black sm:text-5xl">Find your next story.</h2>
+            <h2 className="mt-4 text-4xl font-extrabold leading-tight text-balance text-black sm:text-5xl tracking-[-0.045em]">Find your next story.</h2>
             <p className="mt-4 text-pretty leading-relaxed text-muted-foreground">Explore beautiful illustrations and memorable moments from The Breeze of the Forest.</p>
           </Reveal>
         </div>
