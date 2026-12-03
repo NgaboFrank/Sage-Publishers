@@ -86,18 +86,18 @@ export function Hero() {
   return (
     <section id="top" aria-label="Featured books" className="bg-white pb-14 sm:pb-20">
       <div id="featured-books" className="mx-auto max-w-7xl scroll-mt-24 px-5 pt-28 sm:px-8 sm:pt-32">
-        <div className="relative isolate mb-12 flex min-h-[520px] items-center overflow-hidden rounded-3xl bg-[#2E2921] px-7 py-20 sm:min-h-[600px] sm:px-14 lg:min-h-[680px] lg:px-20">
-          <video ref={videoRef} src="/trailer.mp4" poster="/book-cover.jpeg" muted={muted} loop playsInline preload="metadata" onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} className="absolute inset-0 -z-20 h-full w-full object-cover" />
-          <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-r from-black/90 via-black/65 to-black/25" />
-          <div className="max-w-3xl">
-            <h1 className={`${bannerFont.className} text-[clamp(2.7rem,6vw,5.5rem)] font-extrabold leading-[1.1] tracking-[-0.045em] !text-white`}>A new story<br /> <span style={{color:'#F4C542'}}>starts here.</span></h1>
+        <div className="relative isolate mb-12 flex flex-col overflow-hidden rounded-2xl bg-[#2E2921] sm:relative sm:min-h-[600px] sm:items-start sm:justify-center sm:rounded-3xl sm:px-14 sm:py-20 lg:min-h-[680px] lg:px-20">
+          <video ref={videoRef} src="/trailer.mp4" poster="/book-cover.jpeg" muted={muted} loop playsInline preload="metadata" onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} className="aspect-video w-full bg-black object-contain sm:absolute sm:inset-0 sm:-z-20 sm:h-full sm:object-cover" />
+          <div aria-hidden="true" className="absolute inset-0 -z-10 hidden sm:block bg-gradient-to-r from-black/90 via-black/65 to-black/25" />
+          <div className="max-w-3xl px-5 pb-7 pt-5 sm:p-0">
+            <h1 className={`${bannerFont.className} text-[clamp(2rem,6vw,5.5rem)] font-extrabold leading-[1.1] tracking-[-0.045em] !text-white`}>A new story<br /> <span style={{color:'#F4C542'}}>starts here.</span></h1>
             <p className={`${bannerFont.className} mt-6 max-w-xl text-base leading-relaxed !text-white/90 sm:text-lg`}>Discover beautifully illustrated books that spark imagination and make every reading moment special.</p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link href="/new-books" className="inline-flex min-h-12 items-center gap-2 rounded-full bg-[#F4C542] px-6 text-sm font-semibold text-[#211e19]">New Books <ArrowUpRight className="h-4 w-4" /></Link>
               <Link href="/gallery" className="inline-flex min-h-12 items-center rounded-full border border-white/40 bg-black/20 px-6 text-sm font-semibold !text-white">View Gallery</Link>
             </div>
           </div>
-          <div className="absolute bottom-5 right-5 flex gap-2">
+          <div className="flex justify-end gap-2 px-5 pb-5 sm:absolute sm:bottom-5 sm:right-5 sm:p-0">
             <button type="button" aria-label={playing ? 'Pause trailer' : 'Play trailer'} onClick={() => { const v = videoRef.current; if (v) { if (v.paused) v.play().catch(() => {}); else v.pause() } }} className="flex h-11 w-11 items-center justify-center rounded-full bg-black/70 !text-white">{playing ? <Pause size={18}/> : <Play size={18}/>}</button>
             <button type="button" aria-label={muted ? 'Unmute trailer' : 'Mute trailer'} onClick={() => { const v = videoRef.current; if(v) { v.muted = !v.muted; setMuted(v.muted) } }} className="flex h-11 w-11 items-center justify-center rounded-full bg-black/70 !text-white">{muted ? <VolumeX size={18}/> : <Volume2 size={18}/>}</button>
           </div>
