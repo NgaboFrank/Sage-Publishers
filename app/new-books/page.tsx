@@ -45,7 +45,7 @@ export default function NewBooksPage() {
         <div className="mx-auto max-w-6xl px-5 sm:px-8">
           <div className="mb-5"><BackButton /></div>
           <Reveal className="border-b border-[#e9e6e0] pb-7 sm:pb-9">
-            <h1 className="mt-3 font-serif text-4xl font-semibold tracking-tight text-[#211e19] sm:text-5xl">New Books</h1>
+            <h1 className="mt-3 text-4xl font-extrabold tracking-[-0.045em] text-[#211e19] sm:text-5xl">New Books</h1>
             <p className="mt-3 max-w-xl text-base leading-7 text-[#625d54]">Explore our illustrated stories and find your next great read.</p>
           </Reveal>
           <div className="divide-y divide-[#e9e6e0]">
