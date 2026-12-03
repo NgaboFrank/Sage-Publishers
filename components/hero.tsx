@@ -87,10 +87,10 @@ export function Hero() {
     <section id="top" aria-label="Featured books" className="bg-white pb-14 sm:pb-20">
       <div id="featured-books" className="mx-auto max-w-7xl scroll-mt-24 px-5 pt-28 sm:px-8 sm:pt-32">
         <div className="relative isolate mb-12 flex flex-col overflow-hidden rounded-2xl bg-[#2E2921] sm:relative sm:min-h-[600px] sm:items-start sm:justify-center sm:rounded-3xl sm:px-14 sm:py-20 lg:min-h-[680px] lg:px-20">
-          <video ref={videoRef} src="/trailer.mp4" poster="/book-cover.jpeg" muted={muted} loop playsInline preload="metadata" onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} className="aspect-video w-full bg-black object-contain sm:absolute sm:inset-0 sm:-z-20 sm:h-full sm:object-cover" />
+          <video ref={videoRef} src="/trailer.mp4" autoPlay={false} muted={muted} loop playsInline preload="auto" onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} className="aspect-video w-full bg-black object-contain sm:absolute sm:inset-0 sm:-z-20 sm:h-full sm:object-cover" />
           <div aria-hidden="true" className="absolute inset-0 -z-10 hidden sm:block bg-gradient-to-r from-black/90 via-black/65 to-black/25" />
           <div className="max-w-3xl px-5 pb-7 pt-5 sm:p-0">
-            <h1 className={`${bannerFont.className} text-[clamp(2rem,6vw,5.5rem)] font-extrabold leading-[1.1] tracking-[-0.045em] !text-white`}>A new story<br /> <span style={{color:'#F4C542'}}>starts here.</span></h1>
+            <h1 className={`${bannerFont.className} text-[clamp(2rem,6vw,5.5rem)] font-extrabold leading-[1.1] tracking-[-0.045em] !text-white`}>A new story<br /> <span className="sage-hero-accent">starts here.</span></h1>
             <p className={`${bannerFont.className} mt-6 max-w-xl text-base leading-relaxed !text-white/90 sm:text-lg`}>Discover beautifully illustrated books that spark imagination and make every reading moment special.</p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link href="/new-books" className="inline-flex min-h-12 items-center gap-2 rounded-full bg-[#F4C542] px-6 text-sm font-semibold text-[#211e19]">New Books <ArrowUpRight className="h-4 w-4" /></Link>
@@ -102,7 +102,7 @@ export function Hero() {
             <button type="button" aria-label={muted ? 'Unmute trailer' : 'Mute trailer'} onClick={() => { const v = videoRef.current; if(v) { v.muted = !v.muted; setMuted(v.muted) } }} className="flex h-11 w-11 items-center justify-center rounded-full bg-black/70 !text-white">{muted ? <VolumeX size={18}/> : <Volume2 size={18}/>}</button>
           </div>
         </div>
-        <div id="our-books-list" className="mb-6 flex scroll-mt-28 justify-center sm:mb-8"><h2 className="inline-flex motion-safe:animate-[sageBadgePop_2.4s_ease-in-out_infinite] items-center gap-2 rounded-full border border-[#e5dfd2] bg-white px-6 py-3 text-base font-medium !text-[#211e19]"><span aria-hidden="true" className="h-2.5 w-2.5 rounded-full bg-[#D4A017] motion-safe:animate-pulse" />Our Books</h2><style jsx global>{`@keyframes sageBadgePop { 0%, 100% { transform: scale(1); } 45% { transform: scale(1.08); } 65% { transform: scale(1); } }`}</style></div>
+        <div id="our-books-list" className="mb-6 flex scroll-mt-28 justify-center sm:mb-8"><h2 className="inline-flex motion-safe:animate-[sageBadgePop_2.4s_ease-in-out_infinite] items-center gap-2 rounded-full border border-[#e5dfd2] bg-white px-6 py-3 text-base font-medium !text-[#211e19]"><span aria-hidden="true" className="h-2.5 w-2.5 rounded-full bg-[#D4A017] motion-safe:animate-pulse" />Our Books</h2><style jsx global>{`#top h1 span.sage-hero-accent { color: #F4C542 !important; } @keyframes sageBadgePop { 0%, 100% { transform: scale(1); } 45% { transform: scale(1.08); } 65% { transform: scale(1); } }`}</style></div>
         <div className="grid gap-5 md:grid-cols-2 lg:gap-6">
           {slides.map((book, index) => (
             <article key={book.image} className="grid min-h-[340px] grid-cols-1 gap-4 sm:grid-cols-[minmax(0,1fr)_minmax(0,48%)] overflow-hidden rounded-2xl border border-[#e8e4dc] bg-white p-5 shadow-[0_4px_22px_rgba(28,25,20,0.045)] sm:p-7">
