@@ -26,7 +26,7 @@ export function Features() {
         <Reveal>
           <div className="mx-auto max-w-4xl text-center">
             <span className="inline-flex items-center gap-2 rounded-full border border-[#e5dfd2] bg-white px-4 py-2 text-xs font-medium"><span className="h-2 w-2 rounded-full bg-[#D4A017]" />Why It Matters</span>
-            <h2 className="mt-8 text-[clamp(2.25rem,5vw,4.25rem)] font-extrabold leading-[1.12] tracking-[-0.045em]">Stories that grow<br className="hidden sm:block" /> with <span className="font-[cursive] italic text-[#B8860B]">your child.</span></h2>
+            <h2 className="mt-8 text-[clamp(2.5rem,6vw,5rem)] font-extrabold leading-[1.12] tracking-[-0.045em]">Stories that grow<br className="hidden sm:block" /> with <span className="font-[cursive] italic text-[#B8860B]">your child.</span></h2>
             <p className="mx-auto mt-7 max-w-2xl text-base leading-8 text-neutral-600 sm:text-lg">Thoughtful stories that entertain, inspire curiosity and introduce values children can carry into everyday life.</p>
           </div>
         </Reveal>
