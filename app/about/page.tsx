@@ -33,7 +33,7 @@ export default function AboutPage() {
           <div className="mx-auto max-w-6xl">
             <div className="mb-10 max-w-2xl sm:mb-12">
               <p className="text-sm font-semibold uppercase tracking-[0.16em] text-[#BD8612]">What guides us</p>
-              <h2 id="purpose-heading" className="mt-3 text-3xl font-semibold tracking-tight text-[#211e19] sm:text-4xl">The heart behind every story.</h2>
+              <h2 id="purpose-heading" className="mt-3 text-3xl font-extrabold tracking-[-0.045em] text-[#211e19] sm:text-4xl">The heart behind every story.</h2>
               <p className="mt-4 max-w-xl text-base leading-7 text-[#625d54]">
                 We believe a good book can open a child’s imagination and leave something meaningful behind.
               </p>
