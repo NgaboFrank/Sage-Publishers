@@ -17,7 +17,7 @@ export function About() {
         <Reveal>
           <div className="max-w-xl">
             <p className="font-[cursive] text-[1.4rem] font-bold normal-case tracking-normal text-[#D4A017] sm:text-[1.65rem]">About Sage Publishers</p>
-            <h2 id="about-heading" className="mt-5 font-serif text-[clamp(2.5rem,4vw,3.8rem)] font-semibold leading-[1.07] tracking-[-0.035em] text-black">
+            <h2 id="about-heading" className="mt-5 text-[clamp(2.5rem,4vw,3.8rem)] font-extrabold leading-[1.07] tracking-[-0.045em] text-black">
               {copy.about_title || <>Little stories.<br /><span className="text-black">Big imagination.</span></>}
             </h2>
             <p className="mt-6 max-w-lg text-base leading-7 text-[#53675b] sm:text-[17px]">
