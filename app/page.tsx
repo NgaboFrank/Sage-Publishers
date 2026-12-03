@@ -74,9 +74,7 @@ export default function Page() {
                   </div>
                 ))}
               </div>
-              <Link href="/new-books" className="mt-7 inline-flex min-h-11 items-center justify-center rounded-full bg-[#F4C542] px-6 py-3 text-sm font-semibold text-[#211e19] transition-colors hover:bg-[#E9B72D] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yellow-500">
-                Explore Our Books <span aria-hidden="true" className="ml-2">↗</span>
-              </Link>
+              <Link href="/new-books" className="mt-7 inline-flex items-center gap-2 rounded-full border border-[#e5dfd2] bg-white px-4 py-2 text-xs font-medium text-[#211e19] transition-colors hover:bg-[#faf7f1] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yellow-500"><span aria-hidden="true" className="h-2 w-2 rounded-full bg-[#D4A017]" />Explore Our Books</Link>
             </div>
             <div className="relative mx-auto w-full max-w-lg pb-[10%] pl-[10%] pr-[2%] lg:order-1">
               <div aria-hidden="true" className="absolute bottom-0 left-0 h-[85%] w-[98%] -rotate-12 rounded-[48%_52%_46%_54%] bg-[#FFF19A]" />
