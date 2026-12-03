@@ -28,7 +28,7 @@ export default function Page() {
           <div className="mx-auto max-w-7xl px-5 md:px-8">
             <div className="mx-auto max-w-4xl text-center">
               <span className="inline-flex items-center gap-2 rounded-full border border-[#e5dfd2] bg-white px-4 py-2 text-xs font-medium"><span aria-hidden="true" className="h-2 w-2 rounded-full bg-[#D4A017]" />From Our Gallery</span>
-              <h2 id="gallery-preview-heading" className="mt-8 text-[clamp(2.5rem,6vw,5rem)] font-extrabold leading-[1.12] tracking-[-0.045em] text-[#211e19]">A glimpse inside<br className="hidden sm:block" /> <span className="font-[cursive] italic text-[#B8860B]">the story.</span></h2>
+              <h2 id="gallery-preview-heading" className="mt-8 text-[clamp(1.75rem,3.5vw,2.5rem)] font-extrabold leading-[1.12] tracking-[-0.045em] text-[#211e19]">A glimpse inside<br className="hidden sm:block" /> <span className="font-[cursive] italic text-[#B8860B]">the story.</span></h2>
               <p className="mx-auto mt-7 max-w-2xl text-base leading-8 text-neutral-600 sm:text-lg">Explore the characters and illustrated moments that bring The Breeze of the Forest to life.</p>
             </div>
             <div className="mt-9 grid gap-5 sm:grid-cols-3">
