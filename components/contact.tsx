@@ -85,7 +85,7 @@ export function Contact() {
               Get Your Copy
             </span>
 
-            <h2 className="mt-4 font-serif text-[1.9rem] font-semibold leading-tight text-balance text-black sm:text-[2.4rem]">
+            <h2 className="mt-4 text-[1.9rem] font-extrabold leading-tight text-balance text-black sm:text-[2.4rem] tracking-[-0.045em]">
               Order &amp; Pay with Ease
             </h2>
 
