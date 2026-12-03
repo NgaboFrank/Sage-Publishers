@@ -3,8 +3,8 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { Poppins } from 'next/font/google'
-import { useEffect, useState } from 'react'
-import { ArrowUpRight, X } from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
+import { ArrowUpRight, X, Pause, Play, Volume2, VolumeX } from 'lucide-react'
 
 const bannerFont = Poppins({ subsets: ['latin'], weight: ['400', '500', '600', '700', '800'], display: 'swap' })
 
@@ -39,6 +39,20 @@ const slides = [
 ]
 
 export function Hero() {
+  const videoRef = useRef<HTMLVideoElement>(null)
+  const [playing, setPlaying] = useState(false)
+  const [muted, setMuted] = useState(true)
+  useEffect(() => {
+    const video = videoRef.current
+    if (!video) return
+    const media = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) video.pause()
+      else if (!media.matches) video.play().catch(() => {})
+    }, { threshold: 0.25 })
+    observer.observe(video)
+    return () => observer.disconnect()
+  }, [])
   const [slideImages, setSlideImages] = useState<Record<string, string>>({})
   const [copy, setCopy] = useState<Record<string, string>>({})
   const [sampleOpen, setSampleOpen] = useState(false)
@@ -72,22 +86,21 @@ export function Hero() {
   return (
     <section id="top" aria-label="Featured books" className="bg-white pb-14 sm:pb-20">
       <div id="featured-books" className="mx-auto max-w-7xl scroll-mt-24 px-5 pt-28 sm:px-8 sm:pt-32">
-        <div className="relative isolate mx-auto mb-10 flex max-w-5xl flex-col items-center px-2 py-12 text-center sm:mb-14 sm:py-20 lg:py-24">
-          <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
-            <div className="absolute right-[3%] top-[8%] h-12 w-12 rotate-[18deg] rounded-2xl border border-[#D4A017]/35 motion-safe:animate-[sageFloat_7s_ease-in-out_infinite] sm:h-16 sm:w-16" />
-            <div className="absolute bottom-[12%] left-[3%] h-10 w-10 -rotate-12 rounded-xl bg-gradient-to-br from-[#F4C542]/40 to-[#F4C542]/10 motion-safe:animate-[sageFloat_9s_ease-in-out_infinite_reverse] sm:h-14 sm:w-14" />
-            
+        <div className="relative isolate mb-12 flex min-h-[520px] items-center overflow-hidden rounded-3xl bg-[#2E2921] px-7 py-20 sm:min-h-[600px] sm:px-14 lg:min-h-[680px] lg:px-20">
+          <video ref={videoRef} src="/trailer.mp4" poster="/book-cover.jpeg" muted={muted} loop playsInline preload="metadata" onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} className="absolute inset-0 -z-20 h-full w-full object-cover" />
+          <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-r from-black/90 via-black/65 to-black/25" />
+          <div className="max-w-3xl">
+            <h1 className={`${bannerFont.className} text-[clamp(2.7rem,6vw,5.5rem)] font-extrabold leading-[1.1] tracking-[-0.045em] !text-white`}>A new story<br /> <span style={{color:'#F4C542'}}>starts here.</span></h1>
+            <p className={`${bannerFont.className} mt-6 max-w-xl text-base leading-relaxed !text-white/90 sm:text-lg`}>Discover beautifully illustrated books that spark imagination and make every reading moment special.</p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link href="/new-books" className="inline-flex min-h-12 items-center gap-2 rounded-full bg-[#F4C542] px-6 text-sm font-semibold text-[#211e19]">New Books <ArrowUpRight className="h-4 w-4" /></Link>
+              <Link href="/gallery" className="inline-flex min-h-12 items-center rounded-full border border-white/40 bg-black/20 px-6 text-sm font-semibold !text-white">View Gallery</Link>
+            </div>
           </div>
-          <style jsx>{`@keyframes sageFloat { 0%, 100% { translate: 0 0; } 50% { translate: 0 -16px; } }`}</style>
-          <h1 className={`${bannerFont.className} max-w-4xl text-[clamp(2.5rem,6.5vw,5.5rem)] font-extrabold leading-[1.12] tracking-[-0.045em] text-[#211e19]`}>A new story<br className="hidden sm:block" /> <span className="!text-[#F4C542]" style={{ color: "#F4C542" }}>starts here.</span></h1>
-          <p className={`${bannerFont.className} mt-6 max-w-2xl text-base font-normal leading-relaxed text-[#625d54] sm:text-lg`}>Discover beautifully illustrated books that spark imagination and make every reading moment special.</p>
-          <div className="mt-8">
-            <Link href="/new-books" className="inline-flex min-h-12 items-center justify-center rounded-lg bg-[#F4C542] px-6 text-sm font-semibold text-[#211e19] transition-colors hover:bg-[#e9b72d]">New Books <span aria-hidden="true" className="ml-2">↗</span></Link>
+          <div className="absolute bottom-5 right-5 flex gap-2">
+            <button type="button" aria-label={playing ? 'Pause trailer' : 'Play trailer'} onClick={() => { const v = videoRef.current; if (v) { if (v.paused) v.play().catch(() => {}); else v.pause() } }} className="flex h-11 w-11 items-center justify-center rounded-full bg-black/70 !text-white">{playing ? <Pause size={18}/> : <Play size={18}/>}</button>
+            <button type="button" aria-label={muted ? 'Unmute trailer' : 'Mute trailer'} onClick={() => { const v = videoRef.current; if(v) { v.muted = !v.muted; setMuted(v.muted) } }} className="flex h-11 w-11 items-center justify-center rounded-full bg-black/70 !text-white">{muted ? <VolumeX size={18}/> : <Volume2 size={18}/>}</button>
           </div>
-          <button type="button" aria-label="Scroll to our books" onClick={() => document.getElementById('our-books-list')?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' })} className="sage-scroll-mouse mt-8 flex h-10 w-6 items-start justify-center rounded-full border-2 border-neutral-300 pt-2 transition-colors hover:border-[#D4A017] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-yellow-500">
-            <span aria-hidden="true" className="h-2 w-1 rounded-full bg-neutral-400 sage-scroll-wheel" />
-          </button>
-          <style jsx global>{`@keyframes sageMouseBounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(9px); } } @keyframes sageScroll { 0% { transform: translateY(0); opacity: 1; } 80%, 100% { transform: translateY(12px); opacity: 0; } } @media (prefers-reduced-motion: no-preference) { .sage-scroll-mouse { animation: sageMouseBounce 1.8s ease-in-out infinite; } .sage-scroll-wheel { animation: sageScroll 1.8s ease-in-out infinite; } }`}</style>
         </div>
         <p id="our-books-list" className="scroll-mt-28 our-books-label mb-6 font-[cursive] text-2xl font-bold text-[#D4A017] sm:mb-8 sm:text-[1.75rem]">Our Books</p>
         <div className="grid gap-5 md:grid-cols-2 lg:gap-6">
