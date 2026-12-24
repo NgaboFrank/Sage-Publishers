@@ -137,10 +137,10 @@ export default function PaymentPage() {
         <div className="absolute inset-0 bg-gradient-to-b from-[#142019]/30 via-[#131813]/90 to-[#131813]" />
       </div>
       <div className="mx-auto max-w-6xl">
-        <Link href="/#our-books-list" className="mb-6 inline-flex min-h-10 items-center gap-2 rounded-full border border-white/15 bg-black/20 px-4 text-sm font-medium text-white transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-[#F4C542]"><ArrowLeft className="h-4 w-4" /> Back to books</Link>
         <div className="grid items-start gap-7 md:grid-cols-[minmax(0,0.82fr)_minmax(0,1.18fr)] md:gap-10 lg:gap-12">
           <div className="min-w-0">
             <div className="relative mx-auto flex aspect-square w-full max-w-[460px] items-center justify-center overflow-hidden rounded-2xl border border-white/10 bg-[#29332a] shadow-[0_22px_70px_rgba(0,0,0,0.3)] md:mx-0">
+              <Link href="/#our-books-list" aria-label="Back to books" title="Back to books" className="absolute left-4 top-4 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-[#171a17]/95 text-white shadow-md transition-colors hover:bg-black focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F4C542]"><ArrowLeft aria-hidden="true" className="h-5 w-5" /></Link>
               {cover ? <img key={cover} src={cover} alt={selected?.title || 'Book cover'} onError={() => setFailedCover(cover)} className="h-full w-full object-contain" /> : <BookOpen aria-hidden="true" className="h-16 w-16 text-white/40" />}
             </div>
             <div className="mt-5 flex items-center gap-3">
