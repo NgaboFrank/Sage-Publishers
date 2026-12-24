@@ -71,7 +71,7 @@ export function SiteNav() {
           {links.map(link => <Link key={link.href} href={link.href} aria-current={isActive(link.href) ? "page" : undefined} className={`whitespace-nowrap text-sm font-medium transition-colors ${isActive(link.href) ? "text-[#F4C542]" : "text-white/75 hover:text-white"}`}>{link.label}</Link>)}
         </div>
         <div className="flex shrink-0 items-center gap-2">
-          <Link href="/payment" className="hidden xl:inline-flex items-center gap-2 rounded-full bg-[#F4C542] px-4 py-2.5 text-sm font-semibold text-[#211e19] shadow-none transition-transform hover:-translate-y-0.5">
+          <Link href="/new-books" className="hidden xl:inline-flex items-center gap-2 rounded-full bg-[#F4C542] px-4 py-2.5 text-sm font-semibold text-[#211e19] shadow-none transition-transform hover:-translate-y-0.5">
             Order the Book <ArrowUpRight className="h-4 w-4" />
           </Link>
           <button onClick={() => setMobileOpen((v) => !v)} className="inline-flex xl:hidden h-9 w-10 items-center justify-center rounded-md text-white transition-colors hover:bg-white/15" aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"} aria-expanded={mobileOpen} aria-controls="mobile-navigation">
@@ -92,7 +92,7 @@ export function SiteNav() {
                 </li>
               ))}
             </ul>
-            <Link href="/payment" onClick={() => setMobileOpen(false)} className="mt-2 flex items-center justify-center gap-2 rounded-xl bg-[#F4C542] px-4 py-3 font-semibold text-[#211e19]">
+            <Link href="/new-books" onClick={() => setMobileOpen(false)} className="mt-2 flex items-center justify-center gap-2 rounded-xl bg-[#F4C542] px-4 py-3 font-semibold text-[#211e19]">
               Order the Book <ArrowUpRight className="h-4 w-4" />
             </Link>
           </motion.div>
