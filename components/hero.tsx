@@ -102,7 +102,7 @@ export function Hero() {
             <button type="button" aria-label={muted ? 'Unmute trailer' : 'Mute trailer'} onClick={() => { const v = videoRef.current; if(v) { v.muted = !v.muted; setMuted(v.muted) } }} className="flex h-11 w-11 items-center justify-center rounded-full bg-black/70 !text-white">{muted ? <VolumeX size={18}/> : <Volume2 size={18}/>}</button>
           </div>
         </div>
-        <div id="our-books-list" className="mb-6 flex scroll-mt-28 justify-center sm:mb-8"><h2 className="inline-flex motion-safe:animate-[sageBadgePop_2.4s_ease-in-out_infinite] items-center gap-2 rounded-full border border-[#e5dfd2] bg-white px-6 py-3 text-base font-medium !text-[#211e19]"><span aria-hidden="true" className="h-2.5 w-2.5 rounded-full bg-[#D4A017] motion-safe:animate-pulse" />Our Books</h2><style jsx global>{`#top h1 span.sage-hero-accent { color: #F4C542 !important; } @keyframes sageBadgePop { 0%, 100% { transform: scale(1); } 45% { transform: scale(1.08); } 65% { transform: scale(1); } }`}</style></div>
+        <div id="our-books-list" className="mb-6 flex scroll-mt-28 justify-center sm:mb-8"><h2 className="inline-flex motion-safe:animate-[sageBadgePop_2.4s_ease-in-out_infinite] items-center gap-2 rounded-full border border-[#e5dfd2] bg-white px-6 py-3 text-base font-medium !text-[#211e19]"><span aria-hidden="true" className="h-2.5 w-2.5 rounded-full bg-[#D4A017] motion-safe:animate-pulse" />Our Books</h2></div>
         <div className="sage-book-grid grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {slides.map((book, index) => (
             <article key={book.image} className={`sage-book-card flex min-w-0 flex-col overflow-hidden rounded-2xl ${index === 0 ? 'sage-book-forest' : index === 1 ? 'sage-book-night' : 'sage-book-french'}`}>
@@ -139,7 +139,8 @@ export function Hero() {
             </div>
           </article>
         </div>
-        <style jsx global>{`
+        <style jsx global>{`#top h1 span.sage-hero-accent { color: #F4C542 !important; } @keyframes sageBadgePop { 0%, 100% { transform: scale(1); } 45% { transform: scale(1.08); } 65% { transform: scale(1); } }
+
           #top .sage-book-card {
             background-color: var(--sage-book-tone);
             color: #fff;
