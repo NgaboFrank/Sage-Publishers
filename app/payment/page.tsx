@@ -226,7 +226,16 @@ export default function PaymentPage() {
               <label htmlFor="phone" className="mb-2 block text-sm font-medium">Phone number</label>
               <input id="phone" type="tel" autoComplete="tel" required disabled={loading} value={form.phone} onChange={event => updateField('phone', event.target.value)} placeholder="+250 7XX XXX XXX" className={fieldClass} />
             </div>
-            <p className="text-xs leading-5 text-[#c8c4b8]">{paymentMethod === 'bk' ? 'Continue on your phone using BK Pay to complete the payment.' : 'You will continue to the card payment provider to complete your order.'}</p>
+            {paymentMethod === 'bk' ? (
+              <div className="rounded-xl border border-[#F4C542]/30 bg-[#F4C542]/[0.07] px-4 py-4">
+                <p className="text-sm font-semibold text-[#F4C542]">Pay from your phone</p>
+                <p className="mt-1 text-xs leading-5 text-[#dedbd2]">Using a computer? Dial this USSD code on your phone:</p>
+                <code className="mt-3 block select-all break-all rounded-lg bg-black/20 px-3 py-3 text-center text-[15px] font-bold tracking-wide text-white sm:text-base">{`*182*8*1*${BK_PAY_CODE}*${Math.round(total)}#`}</code>
+                <p className="mt-2 text-xs leading-5 text-[#c8c4b8]">Check the merchant name and amount before confirming the payment on your phone.</p>
+              </div>
+            ) : (
+              <p className="text-xs leading-5 text-[#c8c4b8]">You will continue to the card payment provider to complete your order.</p>
+            )}
             {error && <p role="alert" className="rounded-xl border border-[#e9aa87]/30 bg-[#a14e30]/15 px-3 py-2 text-sm text-[#ffd8c4]">{error}</p>}
             <button type="submit" disabled={loading || !canCheckout} className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-[#F4C542] px-4 py-3 text-sm font-bold text-[#211e19] hover:bg-[#ffdc67] disabled:cursor-not-allowed disabled:opacity-50">
               {loading ? <><Loader2 className="h-4 w-4 animate-spin" /> Connecting to checkout...</> : <>Pay {formatPrice(total, currency)}</>}
