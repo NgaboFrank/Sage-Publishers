@@ -103,40 +103,66 @@ export function Hero() {
           </div>
         </div>
         <div id="our-books-list" className="mb-6 flex scroll-mt-28 justify-center sm:mb-8"><h2 className="inline-flex motion-safe:animate-[sageBadgePop_2.4s_ease-in-out_infinite] items-center gap-2 rounded-full border border-[#e5dfd2] bg-white px-6 py-3 text-base font-medium !text-[#211e19]"><span aria-hidden="true" className="h-2.5 w-2.5 rounded-full bg-[#D4A017] motion-safe:animate-pulse" />Our Books</h2><style jsx global>{`#top h1 span.sage-hero-accent { color: #F4C542 !important; } @keyframes sageBadgePop { 0%, 100% { transform: scale(1); } 45% { transform: scale(1.08); } 65% { transform: scale(1); } }`}</style></div>
-        <div className="grid gap-5 md:grid-cols-2 lg:gap-6">
+        <div className="sage-book-grid grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {slides.map((book, index) => (
-            <article key={book.image} className="grid min-h-[340px] grid-cols-1 gap-4 sm:grid-cols-[minmax(0,1fr)_minmax(0,48%)] overflow-hidden rounded-2xl border border-[#e8e4dc] bg-white p-5 shadow-[0_4px_22px_rgba(28,25,20,0.045)] sm:p-7">
-              <div className="flex min-w-0 flex-col items-start">
-                
-                <h2 className="font-serif text-[1.6rem] font-semibold leading-[1.2] tracking-tight text-black sm:text-[1.8rem]">{book.title} {book.accent}</h2>
-                <p className="mt-3 line-clamp-3 text-[15px] leading-6 text-neutral-600">{book.subtitle}</p>
-                <p className="mt-3 text-[15px] leading-6 text-neutral-700">{index === 0 ? 'Meet Mani, a little bird with big questions and a brave heart. Discover how her forest adventure begins in a free sneak peek.' : index === 1 ? 'Step into a starry African night where wild animals and unforgettable adventures await. Discover the magic of these stories and explore the book today.' : 'Entrez dans une nuit africaine étoilée, où les animaux et leurs aventures éveillent la curiosité. Découvrez la magie de ces histoires et explorez le livre dès aujourd’hui.'}</p>
-                <button type="button" onClick={() => index === 0 ? setSampleOpen(true) : setPendingSample(index)} className="mt-5 inline-flex min-h-10 items-center justify-center rounded-full border border-[#E3B52D] px-4 py-2 text-sm font-semibold text-black transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yellow-500">Read a Sample</button>
-                <a href={`/payment?book=${encodeURIComponent(`${book.title} ${book.accent}`)}`} className="mt-3 inline-flex min-h-10 items-center justify-center gap-1.5 rounded-full bg-[#F4C542] px-4 py-2 text-sm font-semibold text-black transition-colors hover:bg-[#E9B72D] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yellow-500">Order the Book <ArrowUpRight className="h-4 w-4" /></a>
+            <article key={book.image} className={`sage-book-card flex min-w-0 flex-col overflow-hidden rounded-2xl ${index === 0 ? 'sage-book-forest' : index === 1 ? 'sage-book-night' : 'sage-book-french'}`}>
+              <div className="sage-book-art relative aspect-square overflow-hidden">
+                <Image src={slideImages[imageKeys[index]] || book.image} alt={book.alt} fill sizes="(max-width: 639px) 90vw, (max-width: 1023px) 45vw, 300px" priority={index === 0} className="object-cover object-center" />
+                {index === 0 && <button type="button" onClick={() => setSampleOpen(true)} aria-label="Read a sample of The Breeze of the Forest" className="absolute inset-0 z-10 cursor-pointer focus-visible:outline-4 focus-visible:outline-offset-[-4px] focus-visible:outline-yellow-500" />}
               </div>
-              <div className="relative min-h-[260px] overflow-hidden rounded-xl bg-white sm:min-h-[300px]">
-                <Image src={slideImages[imageKeys[index]] || book.image} alt={book.alt} fill sizes="(max-width: 639px) 85vw, (max-width: 1024px) 40vw, 310px" priority={index === 0} className="object-contain p-2 transition-transform duration-300 hover:scale-[1.02]" />
-                {index === 0 && <button type="button" onClick={() => setSampleOpen(true)} aria-label="Read a sample of The Breeze of the Forest" className="absolute inset-0 z-10 cursor-pointer focus-visible:outline-4 focus-visible:outline-yellow-500" />}
+              <div className="sage-book-copy relative flex flex-1 flex-col px-4 pb-5 sm:px-5">
+                <h3 className="text-[1.3rem] font-bold leading-tight tracking-tight text-white">{book.title} {book.accent}</h3>
+                <p className="sage-book-subtitle mt-2 text-sm font-medium leading-5">{book.subtitle}</p>
+                <p className="mt-3 text-[13px] leading-6">{index === 0 ? 'Meet Mani, a little bird with big questions and a brave heart. Discover how her forest adventure begins in a free sneak peek.' : index === 1 ? 'Step into a starry African night where wild animals and unforgettable adventures await. Discover the magic of these stories and explore the book today.' : 'Entrez dans une nuit africaine étoilée, où les animaux et leurs aventures éveillent la curiosité. Découvrez la magie de ces histoires et explorez le livre dès aujourd’hui.'}</p>
+                <div className="mt-auto grid gap-2 pt-5">
+                  <button type="button" onClick={() => index === 0 ? setSampleOpen(true) : setPendingSample(index)} className="inline-flex min-h-10 items-center justify-center rounded-full border border-white/50 px-3 py-2 text-sm font-semibold text-white transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yellow-400">Read a Sample</button>
+                  <a href={`/payment?book=${encodeURIComponent(`${book.title} ${book.accent}`)}`} className="inline-flex min-h-10 items-center justify-center gap-1.5 rounded-full bg-[#F4C542] px-3 py-2 text-sm font-semibold text-[#211e19] transition-colors hover:bg-[#E9B72D] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yellow-400">Order the Book <ArrowUpRight className="h-4 w-4 shrink-0" /></a>
+                </div>
               </div>
             </article>
           ))}
-          <article className="grid min-h-[340px] grid-cols-1 gap-4 sm:grid-cols-[minmax(0,1fr)_minmax(0,48%)] overflow-hidden rounded-2xl border border-[#e8e4dc] bg-white p-5 shadow-[0_4px_22px_rgba(28,25,20,0.045)] sm:p-7">
-            <div className="flex min-w-0 flex-col items-start">
-              <p className="text-xs font-semibold uppercase tracking-wider text-[#B88400]">Keep exploring</p>
-              <h2 className="mt-3 font-serif text-[1.6rem] font-semibold leading-[1.2] tracking-tight text-black sm:text-[1.8rem]">Your next favorite story awaits</h2>
-              <p className="mt-3 text-[15px] leading-6 text-neutral-700">Every book opens a new world. Explore our illustrated stories, meet unforgettable characters, and find a story to share together.</p>
-              <a href="/gallery" className="mt-auto inline-flex min-h-11 items-center gap-2 pt-5 text-sm font-semibold text-black hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yellow-500">Explore books <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-[#F4C542]"><ArrowUpRight className="h-4 w-4" /></span></a>
-            </div>
-            <a href="/gallery" aria-label="Explore the Sage Publishers illustration gallery" className="group relative grid min-h-[340px] grid-rows-2 gap-2 overflow-hidden rounded-xl bg-[#f8f4e8] p-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yellow-500">
-              <div className="relative min-h-0 overflow-hidden rounded-lg bg-white">
-                <Image src="/gallery/illustration-9.jpg" alt="Illustration of a shepherd with his flock" fill sizes="(max-width: 640px) 45vw, 300px" className="object-cover object-center transition-transform duration-300 group-hover:scale-[1.03]" />
+          <article className="sage-book-card sage-book-explore flex min-w-0 flex-col overflow-hidden rounded-2xl">
+            <a href="/gallery" aria-label="Explore the Sage Publishers illustration gallery" className="sage-book-art relative grid aspect-square grid-rows-2 overflow-hidden focus-visible:outline-4 focus-visible:outline-offset-[-4px] focus-visible:outline-yellow-400">
+              <div className="relative min-h-0 overflow-hidden bg-white">
+                <Image src="/gallery/illustration-9.jpg" alt="Illustration of a shepherd with his flock" fill sizes="(max-width: 639px) 90vw, (max-width: 1023px) 45vw, 300px" className="object-cover object-center" />
               </div>
-              <div className="relative min-h-0 overflow-hidden rounded-lg bg-white">
-                <Image src="/gallery/illustration-11.jpg" alt="Illustration of a shepherd and sheep near a tent" fill sizes="(max-width: 640px) 45vw, 300px" className="object-cover object-center transition-transform duration-300 group-hover:scale-[1.03]" />
+              <div className="relative min-h-0 overflow-hidden bg-white">
+                <Image src="/gallery/illustration-11.jpg" alt="Illustration of a shepherd and sheep near a tent" fill sizes="(max-width: 639px) 90vw, (max-width: 1023px) 45vw, 300px" className="object-cover object-center" />
               </div>
             </a>
+            <div className="sage-book-copy relative flex flex-1 flex-col px-4 pb-5 sm:px-5">
+              <h3 className="text-[1.3rem] font-bold leading-tight tracking-tight text-white">Your next favorite story awaits</h3>
+              <p className="mt-3 text-[13px] leading-6">Every book opens a new world. Explore our illustrated stories, meet unforgettable characters, and find a story to share together.</p>
+              <div className="mt-auto pt-5">
+                <a href="/gallery" className="sage-book-gallery-link inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-full bg-[#F4C542] px-3 py-2 text-sm font-semibold text-[#211e19] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yellow-400">Explore books <ArrowUpRight className="h-4 w-4 shrink-0" /></a>
+              </div>
+            </div>
           </article>
         </div>
+        <style jsx global>{`
+          #top .sage-book-card {
+            background-color: var(--sage-book-tone);
+            color: #fff;
+            border: 1px solid rgba(34, 30, 22, .12);
+          }
+          .sage-book-forest { --sage-book-tone: #243b29; }
+          .sage-book-night { --sage-book-tone: #42331c; }
+          .sage-book-french { --sage-book-tone: #34382a; }
+          .sage-book-explore { --sage-book-tone: #37312a; }
+          #top .sage-book-art::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, transparent 60%, var(--sage-book-tone) 100%);
+            pointer-events: none;
+          }
+          #top .sage-book-copy { margin-top: -0.35rem; }
+          #top .sage-book-card h3 { color: #fff !important; }
+          #top .sage-book-card .sage-book-copy p { color: #f1ebdf !important; }
+          #top .sage-book-card .sage-book-copy .sage-book-subtitle { color: #ffdf80 !important; }
+          #top .sage-book-card a.sage-book-gallery-link { color: #211e19 !important; border-color: transparent !important; }
+          #top .sage-book-card a.sage-book-gallery-link:hover { background-color: #e9b72d !important; }
+        `}</style>
       </div>
         {pendingSample !== null && (
           <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/70 p-4" onMouseDown={(event) => { if (event.target === event.currentTarget) setPendingSample(null) }}>
