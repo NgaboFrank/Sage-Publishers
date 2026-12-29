@@ -122,22 +122,23 @@ export function Hero() {
           </div>
         </div>
         <div id="our-books-list" className="mb-6 flex scroll-mt-28 justify-center sm:mb-8"><h2 className="inline-flex motion-safe:animate-[sageBadgePop_2.4s_ease-in-out_infinite] items-center gap-2 rounded-full border border-[#e5dfd2] bg-white px-6 py-3 text-base font-medium !text-[#211e19]"><span aria-hidden="true" className="h-2.5 w-2.5 rounded-full bg-[#D4A017] motion-safe:animate-pulse" />Our Books</h2></div>
-        <div className="sage-book-grid mx-auto grid max-w-[302px] grid-cols-1 gap-3 sm:max-w-[616px] sm:grid-cols-2 lg:max-w-[930px] lg:grid-cols-3">
+        <div className="sage-book-grid mx-auto grid max-w-[302px] grid-cols-1 gap-4 sm:max-w-[620px] sm:grid-cols-2 lg:max-w-[938px] lg:grid-cols-3">
           {slides.map((book, index) => (
-            <article key={book.image} className={`sage-book-card flex min-w-0 flex-col overflow-hidden rounded-2xl ${index === 0 ? 'sage-book-forest' : index === 1 ? 'sage-book-night' : 'sage-book-french'}`}>
-              <div className="sage-book-art relative aspect-[7/8] overflow-hidden">
+            <article key={book.image} className={`sage-book-card relative isolate flex min-w-0 flex-col overflow-hidden rounded-[20px] ${index === 0 ? 'sage-book-forest' : index === 1 ? 'sage-book-night' : 'sage-book-french'}`}>
+              <div className="sage-book-art relative aspect-[4/5] overflow-hidden">
                 <Image src={slideImages[imageKeys[index]] || book.image} alt={book.alt} fill sizes="(max-width: 639px) 90vw, 310px" priority={index === 0} className="object-cover object-center" />
                 {index === 0 && <button type="button" onClick={() => setSampleOpen(true)} aria-label="Read a sample of The Breeze of the Forest" className="absolute inset-0 z-10 cursor-pointer focus-visible:outline-4 focus-visible:outline-offset-[-4px] focus-visible:outline-yellow-500" />}
               </div>
-              <div className="sage-book-copy relative flex flex-1 flex-col px-4 pb-4">
-                <h3 className="text-[1.125rem] font-bold leading-tight tracking-tight text-white">{book.title} {book.accent}</h3>
-                <p className="sage-book-subtitle mt-2 text-[13px] font-medium leading-5">{book.subtitle}</p>
-                <div className="mt-auto flex justify-end pt-3">
-                  <span className="text-[13px] font-semibold tabular-nums text-[#ffdf80]">{bookPrices[normalizeBookTitle(`${book.title} ${book.accent}`)] || "Price at checkout"}</span>
+              <div className="sage-book-copy relative z-10 flex flex-1 flex-col px-4 pb-4">
+                <h3 className="text-[1.125rem] font-bold leading-[1.25] tracking-[-0.035em] text-white">{book.title} {book.accent}</h3>
+                <p className="sage-book-subtitle mt-1.5 text-[12px] font-medium leading-5">{book.subtitle}</p>
+                <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 border-t border-white/10 pt-3 mt-3">
+                  <span className="text-[11px] font-medium text-white/70">Sage Publishers</span>
+                  <span className="text-[13px] font-semibold tabular-nums text-[#F4C542]">{bookPrices[normalizeBookTitle(`${book.title} ${book.accent}`)] || "Price at checkout"}</span>
                 </div>
-                <div className="grid grid-cols-2 gap-2 pt-3">
-                  <button type="button" onClick={() => index === 0 ? setSampleOpen(true) : setPendingSample(index)} className="inline-flex min-h-10 items-center justify-center rounded-full border border-white/50 px-2 py-2 text-xs font-semibold text-white transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yellow-400">Read a Sample</button>
-                  <a href={`/payment?book=${encodeURIComponent(`${book.title} ${book.accent}`)}`} className="inline-flex min-h-10 items-center justify-center gap-1 rounded-full bg-[#F4C542] px-2 py-2 text-xs font-semibold text-[#211e19] transition-colors hover:bg-[#E9B72D] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yellow-400">Order the Book <ArrowUpRight className="h-3.5 w-3.5 shrink-0" /></a>
+                <div className="mt-auto grid grid-cols-2 gap-2 pt-3">
+                  <button type="button" onClick={() => index === 0 ? setSampleOpen(true) : setPendingSample(index)} className="inline-flex min-h-10 items-center justify-center rounded-xl border border-white/25 bg-white/[0.045] px-2 py-2 text-xs font-semibold text-white transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yellow-400">Read a Sample</button>
+                  <a href={`/payment?book=${encodeURIComponent(`${book.title} ${book.accent}`)}`} className="inline-flex min-h-10 items-center justify-center gap-1 rounded-xl bg-[#F4C542] px-2 py-2 text-xs font-semibold text-[#211e19] transition-colors hover:bg-[#E9B72D] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yellow-400">Order the Book <ArrowUpRight className="h-3.5 w-3.5 shrink-0" /></a>
                 </div>
               </div>
             </article>
@@ -146,24 +147,25 @@ export function Hero() {
         <style jsx global>{`#top h1 span.sage-hero-accent { color: #F4C542 !important; } @keyframes sageBadgePop { 0%, 100% { transform: scale(1); } 45% { transform: scale(1.08); } 65% { transform: scale(1); } }
 
           #top .sage-book-card {
-            background-color: var(--sage-book-tone);
+            background: linear-gradient(180deg, var(--sage-book-tone), var(--sage-book-base));
             color: #fff;
-            border: 1px solid rgba(34, 30, 22, .12);
+            border: 1px solid rgba(255,255,255,.11);
+            box-shadow: 0 12px 30px rgba(23, 26, 21, .13);
           }
-          .sage-book-forest { --sage-book-tone: #243b29; }
-          .sage-book-night { --sage-book-tone: #42331c; }
-          .sage-book-french { --sage-book-tone: #34382a; }
+          .sage-book-forest { --sage-book-tone: #22372a; --sage-book-base: #141f18; }
+          .sage-book-night { --sage-book-tone: #49371c; --sage-book-base: #271e14; }
+          .sage-book-french { --sage-book-tone: #343c27; --sage-book-base: #20251a; }
           #top .sage-book-art::after {
             content: '';
             position: absolute;
             inset: 0;
-            background: linear-gradient(180deg, transparent 60%, var(--sage-book-tone) 100%);
+            background: linear-gradient(180deg, transparent 44%, color-mix(in srgb, var(--sage-book-tone) 24%, transparent) 66%, var(--sage-book-tone) 100%);
             pointer-events: none;
           }
-          #top .sage-book-copy { margin-top: -0.35rem; }
+          #top .sage-book-copy { margin-top: -1.15rem; }
           #top .sage-book-card h3 { color: #fff !important; }
           #top .sage-book-card .sage-book-copy p { color: #f1ebdf !important; }
-          #top .sage-book-card .sage-book-copy .sage-book-subtitle { color: #ffdf80 !important; }
+          #top .sage-book-card .sage-book-copy .sage-book-subtitle { color: #e5dfce !important; }
         `}</style>
       </div>
         {pendingSample !== null && (
