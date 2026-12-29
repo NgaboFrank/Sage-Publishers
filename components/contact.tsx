@@ -67,7 +67,7 @@ export function Contact() {
 
               <div className="flex justify-center md:justify-end">
                 <motion.a
-                  href="/payment"
+                  href="/new-books"
                   whileHover={{ scale: 1.04 }}
                   whileTap={{ scale: 0.96 }}
                   className="inline-flex items-center justify-center rounded-full bg-[#F4C542] px-7 py-3 font-semibold text-black shadow-md shadow-yellow-500/15"
