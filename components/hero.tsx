@@ -103,20 +103,19 @@ export function Hero() {
           </div>
         </div>
         <div id="our-books-list" className="mb-6 flex scroll-mt-28 justify-center sm:mb-8"><h2 className="inline-flex motion-safe:animate-[sageBadgePop_2.4s_ease-in-out_infinite] items-center gap-2 rounded-full border border-[#e5dfd2] bg-white px-6 py-3 text-base font-medium !text-[#211e19]"><span aria-hidden="true" className="h-2.5 w-2.5 rounded-full bg-[#D4A017] motion-safe:animate-pulse" />Our Books</h2></div>
-        <div className="sage-book-grid mx-auto grid max-w-[290px] grid-cols-1 gap-3 sm:max-w-[540px] sm:grid-cols-2 lg:max-w-[780px] lg:grid-cols-3">
+        <div className="sage-book-grid mx-auto grid max-w-[302px] grid-cols-1 gap-3 sm:max-w-[616px] sm:grid-cols-2 lg:max-w-[930px] lg:grid-cols-3">
           {slides.map((book, index) => (
             <article key={book.image} className={`sage-book-card flex min-w-0 flex-col overflow-hidden rounded-2xl ${index === 0 ? 'sage-book-forest' : index === 1 ? 'sage-book-night' : 'sage-book-french'}`}>
-              <div className="sage-book-art relative aspect-square overflow-hidden">
-                <Image src={slideImages[imageKeys[index]] || book.image} alt={book.alt} fill sizes="(max-width: 639px) 290px, 260px" priority={index === 0} className="object-cover object-center" />
+              <div className="sage-book-art relative aspect-[7/8] overflow-hidden">
+                <Image src={slideImages[imageKeys[index]] || book.image} alt={book.alt} fill sizes="(max-width: 639px) 90vw, 310px" priority={index === 0} className="object-cover object-center" />
                 {index === 0 && <button type="button" onClick={() => setSampleOpen(true)} aria-label="Read a sample of The Breeze of the Forest" className="absolute inset-0 z-10 cursor-pointer focus-visible:outline-4 focus-visible:outline-offset-[-4px] focus-visible:outline-yellow-500" />}
               </div>
               <div className="sage-book-copy relative flex flex-1 flex-col px-4 pb-4">
                 <h3 className="text-[1.125rem] font-bold leading-tight tracking-tight text-white">{book.title} {book.accent}</h3>
                 <p className="sage-book-subtitle mt-2 text-[13px] font-medium leading-5">{book.subtitle}</p>
-                <p className="mt-2 text-xs leading-5">{index === 0 ? 'Meet Mani, a little bird with big questions and a brave heart. Discover how her forest adventure begins in a free sneak peek.' : index === 1 ? 'Step into a starry African night where wild animals and unforgettable adventures await. Discover the magic of these stories and explore the book today.' : 'Entrez dans une nuit africaine étoilée, où les animaux et leurs aventures éveillent la curiosité. Découvrez la magie de ces histoires et explorez le livre dès aujourd’hui.'}</p>
-                <div className="mt-auto grid gap-2 pt-4">
-                  <button type="button" onClick={() => index === 0 ? setSampleOpen(true) : setPendingSample(index)} className="inline-flex min-h-10 items-center justify-center rounded-full border border-white/50 px-3 py-2 text-sm font-semibold text-white transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yellow-400">Read a Sample</button>
-                  <a href={`/payment?book=${encodeURIComponent(`${book.title} ${book.accent}`)}`} className="inline-flex min-h-10 items-center justify-center gap-1.5 rounded-full bg-[#F4C542] px-3 py-2 text-sm font-semibold text-[#211e19] transition-colors hover:bg-[#E9B72D] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yellow-400">Order the Book <ArrowUpRight className="h-4 w-4 shrink-0" /></a>
+                <div className="mt-auto grid grid-cols-2 gap-2 pt-4">
+                  <button type="button" onClick={() => index === 0 ? setSampleOpen(true) : setPendingSample(index)} className="inline-flex min-h-10 items-center justify-center rounded-full border border-white/50 px-2 py-2 text-xs font-semibold text-white transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yellow-400">Read a Sample</button>
+                  <a href={`/payment?book=${encodeURIComponent(`${book.title} ${book.accent}`)}`} className="inline-flex min-h-10 items-center justify-center gap-1 rounded-full bg-[#F4C542] px-2 py-2 text-xs font-semibold text-[#211e19] transition-colors hover:bg-[#E9B72D] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yellow-400">Order the Book <ArrowUpRight className="h-3.5 w-3.5 shrink-0" /></a>
                 </div>
               </div>
             </article>
