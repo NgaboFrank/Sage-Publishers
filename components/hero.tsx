@@ -105,7 +105,7 @@ export function Hero() {
   return (
     <section id="top" aria-label="Featured books" className="bg-white pb-14 sm:pb-20">
       <div id="featured-books" className="mx-auto max-w-7xl scroll-mt-24 px-5 pt-28 sm:px-8 sm:pt-32">
-        <div className="relative isolate mb-12 flex flex-col overflow-hidden rounded-2xl bg-[#2E2921] sm:relative sm:min-h-[600px] sm:items-start sm:justify-center sm:rounded-3xl sm:px-14 sm:py-20 lg:min-h-[680px] lg:px-20">
+        <div className="sage-trailer-hero relative isolate mb-12 flex flex-col overflow-hidden rounded-2xl bg-[#2E2921] sm:relative sm:min-h-[600px] sm:items-start sm:justify-center sm:rounded-3xl sm:px-14 sm:py-20 lg:min-h-[680px] lg:px-20">
           <video ref={videoRef} src="/trailer.mp4" autoPlay={false} muted={muted} loop playsInline preload="auto" onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} className="aspect-video w-full bg-black object-contain sm:absolute sm:inset-0 sm:-z-20 sm:h-full sm:object-cover" />
           <div aria-hidden="true" className="absolute inset-0 -z-10 hidden sm:block bg-gradient-to-r from-black/90 via-black/65 to-black/25" />
           <div className="max-w-3xl px-5 pb-7 pt-5 sm:p-0">

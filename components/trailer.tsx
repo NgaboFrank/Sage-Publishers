@@ -4,7 +4,6 @@ import { motion } from 'motion/react'
 import { useEffect, useRef, useState } from 'react'
 import { Pause, Play, Volume2, VolumeX } from 'lucide-react'
 import { Reveal } from './reveal'
-import { FloatingLeaves } from './floating-leaves'
 
 export function Trailer() {
   const videoRef = useRef<HTMLVideoElement>(null)
@@ -49,12 +48,11 @@ export function Trailer() {
   }
 
   return (
-    <section id="trailer" className="relative overflow-hidden bg-forest-deep py-24 text-cream md:py-32">
-      <FloatingLeaves count={8} tone="dark" />
+    <section id="trailer" className="relative overflow-hidden bg-white py-14 text-[#211e19] md:py-20">
       <div className="relative mx-auto max-w-5xl px-5 md:px-8">
         <div className="mx-auto max-w-2xl text-center">
           <Reveal>
-            <span className="text-sm font-semibold uppercase tracking-[0.25em] text-emerald">
+            <span className="text-xs font-bold uppercase tracking-[0.18em] text-[#9d7210]">
               Watch the Trailer
             </span>
             <h2 className="mt-4 text-4xl font-extrabold leading-tight text-balance text-black sm:text-5xl tracking-[-0.045em]">
@@ -66,11 +64,11 @@ export function Trailer() {
         <Reveal delay={0.15}>
           <div
             ref={containerRef}
-            className="group relative mt-12 overflow-hidden rounded-3xl border border-cream/10 glass shadow-2xl shadow-forest-deep/60"
+            className="group relative mt-8 overflow-hidden rounded-[24px] border border-[#2c2a22] bg-black shadow-[0_15px_50px_rgba(25,27,20,.2)]"
           >
             <video
               ref={videoRef}
-              className="aspect-video w-full object-cover"
+              className="aspect-video w-full bg-black object-contain"
               src="/trailer.mp4"
               poster="/book-cover.jpeg"
               muted={muted}
@@ -91,11 +89,11 @@ export function Trailer() {
                 whileHover={{ scale: 1.08 }}
                 whileTap={{ scale: 0.95 }}
                 aria-label="Play trailer"
-                className="absolute inset-0 z-10 m-auto flex h-20 w-20 items-center justify-center rounded-full bg-emerald text-forest-deep shadow-xl shadow-emerald/40"
+                className="absolute inset-0 z-10 m-auto flex h-20 w-20 items-center justify-center rounded-full bg-[#F4C542] text-[#211e19] shadow-lg shadow-black/25"
               >
                 <span
                   aria-hidden="true"
-                  className="absolute inset-0 animate-ping rounded-full bg-emerald/40"
+                  className="absolute inset-0 rounded-full border border-white/15"
                 />
                 <Play className="relative ml-1 h-8 w-8 fill-current" />
               </motion.button>

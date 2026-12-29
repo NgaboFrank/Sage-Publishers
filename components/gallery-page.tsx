@@ -77,28 +77,28 @@ export function GalleryPage() {
   }, [active, close])
 
   return (
-    <section id="gallery" className="relative bg-background py-24 md:py-32">
+    <section id="gallery" className="relative bg-white py-14 md:py-20">
       <div className="mx-auto max-w-7xl px-5 md:px-8">
         <div className="mx-auto max-w-2xl text-center">
           <Reveal>
-            <span className="font-[cursive] text-2xl font-bold text-[#D4A017] sm:text-3xl">Sage Publishers</span>
-            <h2 className="mt-4 text-4xl font-extrabold leading-tight text-balance text-black sm:text-5xl tracking-[-0.045em]">Find your next story.</h2>
+            <span className="text-xs font-bold uppercase tracking-[0.18em] text-[#9d7210]">Sage Publishers</span>
+            <h2 className="mt-3 text-4xl font-extrabold leading-tight text-balance text-black sm:text-5xl tracking-[-0.045em]">Find your next story.</h2>
             <p className="mt-4 text-pretty leading-relaxed text-muted-foreground">Explore beautiful illustrations and memorable moments from The Breeze of the Forest.</p>
           </Reveal>
         </div>
 
-        <div className="mt-14 grid grid-cols-1 items-start gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-10 grid grid-cols-1 items-stretch gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {items.map((item, i) => {
             const caption = storyCaptions[item.src]
             return (
-              <Reveal key={`${item.src}-${i}`} delay={(i % 3) * 0.08}>
-                <article className="overflow-hidden rounded-2xl border border-neutral-200 bg-white shadow-sm">
+              <Reveal key={`${item.src}-${i}`} delay={(i % 3) * 0.08} className="h-full">
+                <article className="flex h-full flex-col overflow-hidden rounded-[20px] border border-[#e9e3d9] bg-white shadow-[0_8px_24px_rgba(35,30,23,.06)]">
                   <motion.button type="button" onClick={() => setActive(item)} whileHover={{ scale: 0.99 }} aria-label={`View illustration: ${caption?.title || item.alt}`} className="group relative block aspect-[4/3] w-full overflow-hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E0A000] focus-visible:ring-offset-2">
                     <Image src={item.src} alt={item.alt} fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" className="object-cover transition-transform duration-500 group-hover:scale-105" />
                   </motion.button>
-                  <div className="p-5">
-                    <h3 className="font-serif text-xl font-semibold text-black">{caption?.title || 'A moment from the gallery'}</h3>
-                    <p className="mt-2 text-sm leading-6 text-neutral-700">{caption?.description || item.alt}</p>
+                  <div className="flex-1 px-5 pb-5 pt-4">
+                    <h3 className="font-serif text-lg font-semibold text-[#211e19]">{caption?.title || 'A moment from the gallery'}</h3>
+                    <p className="mt-2 text-[13px] leading-6 text-[#625d54]">{caption?.description || item.alt}</p>
                   </div>
                 </article>
               </Reveal>

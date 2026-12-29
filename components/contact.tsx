@@ -44,14 +44,14 @@ export function Contact() {
   }
 
   return (
-    <section id="contact" className="relative bg-background py-24 md:py-32">
-      <div className="mx-auto max-w-5xl px-5 md:px-8">
+    <section id="contact" className="relative bg-white py-14 md:py-20">
+      <div className="mx-auto max-w-6xl px-5 md:px-8">
 
         {/* Online payment */}
         <Reveal>
-          <div className="mb-14 overflow-hidden rounded-3xl border border-[#2E2921] bg-[#2E2921] text-cream shadow-xl shadow-forest/25">
-            <div className="grid items-center gap-8 p-8 md:grid-cols-[auto_1fr_auto] md:p-10">
-              <span className="inline-flex h-16 w-16 items-center justify-center rounded-full bg-emerald/15 text-emerald">
+          <div className="mb-12 overflow-hidden rounded-[24px] border border-[#34382a] bg-gradient-to-br from-[#39372a] to-[#24271f] text-cream shadow-[0_15px_38px_rgba(35,30,23,.12)]">
+            <div className="grid items-center gap-5 p-6 md:grid-cols-[auto_1fr_auto] md:p-8">
+              <span className="inline-flex mx-auto h-14 w-14 items-center justify-center rounded-full bg-[#F4C542]/15 text-[#F4C542]">
                 <Smartphone className="h-8 w-8" />
               </span>
 
@@ -81,7 +81,7 @@ export function Contact() {
 
         <div className="mx-auto max-w-2xl text-center">
           <Reveal>
-            <span className="font-[cursive] text-[1.4rem] font-bold normal-case tracking-normal text-[#D4A017] sm:text-[1.65rem]">
+            <span className="text-xs font-bold uppercase tracking-[0.18em] text-[#9d7210]">
               Get Your Copy
             </span>
 
@@ -106,20 +106,20 @@ export function Contact() {
           <Reveal>
             <motion.a
               href="sms:+250781087745"
-              whileHover={{ y: -6 }}
+              whileHover={{ y: -2 }}
               transition={{ type: 'spring', stiffness: 300, damping: 20 }}
-              className="flex h-full flex-col items-start gap-4 rounded-3xl border border-border bg-card p-8 shadow-lg shadow-forest/10"
+              className="flex h-full flex-col items-start gap-4 rounded-[22px] border border-[#e9e3d9] bg-white p-6 shadow-[0_8px_24px_rgba(35,30,23,.06)]"
             >
               <span className="inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-yellow-400/15 text-[#D4A017]">
                 <MessageCircle className="h-7 w-7" />
               </span>
               <div>
-                <h3 className="font-serif text-xl font-semibold text-black">Text to Order</h3>
+                <h3 className="font-serif text-lg font-semibold text-black">Text to Order</h3>
                 <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
                   Send us a text and we&apos;ll help you order your copy.
                 </p>
               </div>
-              <p className="mt-auto font-serif text-xl font-semibold text-black">
+              <p className="mt-auto font-serif text-lg font-semibold text-black">
                 (+250) 781 087 745
               </p>
             </motion.a>
@@ -130,20 +130,20 @@ export function Contact() {
               href={`https://wa.me/${WHATSAPP_NUMBER}?text=Hi%20I%20would%20like%20to%20order%20The%20Breeze%20of%20the%20Forest`}
               target="_blank"
               rel="noopener noreferrer"
-              whileHover={{ y: -6 }}
+              whileHover={{ y: -2 }}
               transition={{ type: 'spring', stiffness: 300, damping: 20 }}
-              className="flex h-full flex-col items-start gap-4 rounded-3xl border border-border bg-card p-8 shadow-lg shadow-forest/10"
+              className="flex h-full flex-col items-start gap-4 rounded-[22px] border border-[#e9e3d9] bg-white p-6 shadow-[0_8px_24px_rgba(35,30,23,.06)]"
             >
               <span className="inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-yellow-400/15 text-[#D4A017]">
                 <MessageSquare className="h-7 w-7" />
               </span>
               <div>
-                <h3 className="font-serif text-xl font-semibold text-black">Message on WhatsApp</h3>
+                <h3 className="font-serif text-lg font-semibold text-black">Message on WhatsApp</h3>
                 <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
                   Chat with us directly on WhatsApp for quick replies.
                 </p>
               </div>
-              <p className="mt-auto font-serif text-xl font-semibold text-black">
+              <p className="mt-auto font-serif text-lg font-semibold text-black">
                 (+250) 781 087 745
               </p>
             </motion.a>
@@ -152,15 +152,15 @@ export function Contact() {
           <Reveal delay={0.2}>
             <motion.a
               href="mailto:mugaboan@gmail.com?subject=Bulk%20Purchase%20-%20The%20Breeze%20of%20the%20Forest"
-              whileHover={{ y: -6 }}
+              whileHover={{ y: -2 }}
               transition={{ type: 'spring', stiffness: 300, damping: 20 }}
-              className="flex h-full flex-col items-start gap-4 rounded-3xl border border-border bg-card p-8 shadow-lg shadow-forest/10"
+              className="flex h-full flex-col items-start gap-4 rounded-[22px] border border-[#e9e3d9] bg-white p-6 shadow-[0_8px_24px_rgba(35,30,23,.06)]"
             >
               <span className="inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-yellow-400/15 text-[#D4A017]">
                 <Mail className="h-7 w-7" />
               </span>
               <div>
-                <h3 className="font-serif text-xl font-semibold text-black">Bulk Purchase</h3>
+                <h3 className="font-serif text-lg font-semibold text-black">Bulk Purchase</h3>
                 <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
                   Ordering in bulk? Contact us for special rates and arrangements.
                 </p>
@@ -174,7 +174,7 @@ export function Contact() {
 
         {/* Message form */}
         <Reveal delay={0.15}>
-          <div className="mt-6 rounded-3xl border border-border bg-card p-8 shadow-lg shadow-forest/10 md:p-10">
+          <div className="mt-6 rounded-[22px] border border-[#e9e3d9] bg-white p-6 shadow-[0_8px_24px_rgba(35,30,23,.06)] md:p-10">
             <div className="mb-6 text-center">
               <h3 className="font-serif text-2xl font-semibold text-black">Send Us a Message</h3>
               <p className="mt-1 text-sm text-muted-foreground">
@@ -193,7 +193,7 @@ export function Contact() {
                     value={form.name}
                     onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
                     placeholder="Enter your full name"
-                    className="rounded-xl border border-border bg-background px-4 py-3 text-foreground outline-none transition-colors placeholder:text-muted-foreground/60 focus:border-emerald focus:ring-2 focus:ring-emerald/30"
+                    className="rounded-xl border border-border bg-[#faf8f3] px-4 py-3 text-foreground outline-none transition-colors placeholder:text-muted-foreground/60 focus:border-[#D4A017] focus:ring-2 focus:ring-[#F4C542]/30"
                   />
                 </div>
 
@@ -206,7 +206,7 @@ export function Contact() {
                     value={form.email}
                     onChange={(e) => setForm((f) => ({ ...f, email: e.target.value }))}
                     placeholder="Enter your email address"
-                    className="rounded-xl border border-border bg-background px-4 py-3 text-foreground outline-none transition-colors placeholder:text-muted-foreground/60 focus:border-emerald focus:ring-2 focus:ring-emerald/30"
+                    className="rounded-xl border border-border bg-[#faf8f3] px-4 py-3 text-foreground outline-none transition-colors placeholder:text-muted-foreground/60 focus:border-[#D4A017] focus:ring-2 focus:ring-[#F4C542]/30"
                   />
                 </div>
               </div>
@@ -220,7 +220,7 @@ export function Contact() {
                   value={form.message}
                   onChange={(e) => setForm((f) => ({ ...f, message: e.target.value }))}
                   placeholder="I'd like to order a copy of The Breeze of the Forest..."
-                  className="resize-y rounded-xl border border-border bg-background px-4 py-3 text-foreground outline-none transition-colors placeholder:text-muted-foreground/60 focus:border-emerald focus:ring-2 focus:ring-emerald/30"
+                  className="resize-y rounded-xl border border-border bg-[#faf8f3] px-4 py-3 text-foreground outline-none transition-colors placeholder:text-muted-foreground/60 focus:border-[#D4A017] focus:ring-2 focus:ring-[#F4C542]/30"
                 />
               </div>
 

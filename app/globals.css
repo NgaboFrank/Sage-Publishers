@@ -302,3 +302,11 @@ main:has(> #top) > section {
 /* Unified modern typography across public pages and navigation. */
 body, button, input, textarea, select { font-family: var(--font-inter), Arial, Helvetica, sans-serif; }
 .font-serif { font-family: var(--font-inter), Arial, Helvetica, sans-serif; }
+
+/* The public About page and homepage use one uninterrupted canvas. */
+main:has(> #about) > section { background-color: #ffffff !important; border-top: 0 !important; }
+#top .sage-trailer-hero h1, #top .sage-trailer-hero h1 * { color: #ffffff !important; }
+#top .sage-trailer-hero h1 .sage-hero-accent { color: #F4C542 !important; }
+#top .sage-trailer-hero p { color: #fffdf7 !important; }
+#top .sage-trailer-hero a[href="/gallery"] { color: #ffffff !important; border-color: rgba(255,255,255,.40) !important; }
+#top .sage-trailer-hero a[href="/gallery"]:hover { background-color: rgba(255,255,255,.14) !important; }

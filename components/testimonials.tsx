@@ -49,7 +49,7 @@ export function Testimonials() {
       <div className="mx-auto max-w-7xl px-5 md:px-8">
         <div className="mx-auto max-w-2xl text-center">
           <Reveal>
-            <span className="font-[cursive] text-[1.4rem] font-bold normal-case tracking-normal text-[#D4A017] sm:text-[1.65rem]">
+            <span className="text-xs font-bold uppercase tracking-[0.18em] text-[#9d7210]">
               Loved by Families
             </span>
             <h2 className="mt-3 font-serif text-[1.8rem] font-semibold leading-tight text-black sm:text-[2.25rem]">
@@ -65,15 +65,15 @@ export function Testimonials() {
                 initial={{ opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.45, ease: 'easeOut' }}
-                className="relative flex min-h-[220px] h-full flex-col rounded-[1.25rem] border border-border/80 bg-card p-5 shadow-[0_8px_24px_rgba(20,55,40,0.05)]"
+                className="relative flex min-h-[220px] h-full flex-col rounded-[20px] border border-[#e9e3d9] bg-white p-6 shadow-[0_8px_24px_rgba(35,30,23,.06)]"
               >
-                <Quote className="h-5 w-5 text-emerald/25" aria-hidden="true" />
+                <Quote className="h-5 w-5 text-[#D4A017]/40" aria-hidden="true" />
                 <div className="mt-3 flex gap-1" aria-label="5 out of 5 stars">
                   {Array.from({ length: 5 }).map((_, s) => (
                     <Star key={s} className="h-3 w-3 fill-gold text-gold" aria-hidden="true" />
                   ))}
                 </div>
-                <blockquote className="mt-3 flex-1 text-pretty font-serif text-base leading-7 text-forest">
+                <blockquote className="mt-3 flex-1 text-pretty font-serif text-base leading-7 text-[#29261f]">
                   &ldquo;{t.quote}&rdquo;
                 </blockquote>
                 <figcaption className="mt-4 border-t border-border/80 pt-3">
@@ -90,7 +90,7 @@ export function Testimonials() {
             <span
               key={t.name}
               className={`h-1.5 rounded-full transition-all duration-300 ${
-                index === offset ? 'w-6 bg-moss' : 'w-1.5 bg-border'
+                index === offset ? 'w-6 bg-[#D4A017]' : 'w-1.5 bg-border'
               }`}
             />
           ))}

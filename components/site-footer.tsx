@@ -26,8 +26,8 @@ export function SiteFooter() {
   }, [])
 
   return (
-    <footer className="bg-[#2D2820] text-cream">
-      <div className="relative mx-auto max-w-7xl px-5 py-14 md:px-8 md:py-18">
+    <footer className="border-t border-[#444237] bg-[#24271f] text-[#fffdf7]">
+      <div className="relative mx-auto max-w-6xl px-5 py-12 md:px-8 md:py-16">
         <div className="grid gap-10 md:grid-cols-[1.1fr_1fr_0.9fr]">
           <div>
             <div className="flex items-center gap-3">
@@ -37,21 +37,21 @@ export function SiteFooter() {
             <p className="mt-5 max-w-md text-base leading-7 text-cream/75">Stories that inspire young readers.</p>
           </div>
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-cream/35">Explore</p>
-            <nav className="mt-4 grid grid-cols-2 gap-x-6 gap-y-3 text-sm">{links.map(link => <Link key={link.href} href={link.href} className="text-cream/65 transition hover:text-emerald">{link.label}</Link>)}</nav>
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-cream/60">Explore</p>
+            <nav className="mt-4 grid grid-cols-2 gap-x-6 gap-y-3 text-sm">{links.map(link => <Link key={link.href} href={link.href} className="text-cream/80 transition hover:text-[#F4C542]">{link.label}</Link>)}</nav>
           </div>
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-cream/35">Get in touch</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-cream/60">Get in touch</p>
             <div className="mt-4 space-y-3 text-sm">
-              <Link href="/payment" className="flex items-center gap-2 text-[#F4C542] transition hover:text-yellow-200">
+              <Link href="/new-books" className="flex items-center gap-2 text-[#F4C542] transition hover:text-yellow-200">
                 Order a book <ArrowUpRight className="h-4 w-4 shrink-0" />
               </Link>
-              <a href="https://wa.me/250781087745" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-cream/65 hover:text-emerald"><MessageCircle className="h-4 w-4" /> WhatsApp: +250 781 087 745</a>
-              <a href="mailto:mugaboan@gmail.com" className="flex items-center gap-2 text-cream/65 hover:text-emerald"><Mail className="h-4 w-4" /> mugaboan@gmail.com</a>
+              <a href="https://wa.me/250781087745" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-cream/80 hover:text-[#F4C542]"><MessageCircle className="h-4 w-4" /> WhatsApp: +250 781 087 745</a>
+              <a href="mailto:mugaboan@gmail.com" className="flex items-center gap-2 text-cream/80 hover:text-[#F4C542]"><Mail className="h-4 w-4" /> mugaboan@gmail.com</a>
             </div>
           </div>
         </div>
-        <div className="mt-12 flex flex-col gap-3 border-t border-cream/10 pt-6 text-xs text-cream/35 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-12 flex flex-col gap-3 border-t border-cream/10 pt-6 text-xs text-cream/60 sm:flex-row sm:items-center sm:justify-between">
           <p>&copy; {new Date().getFullYear()} Sage Publishers. All rights reserved.</p>
           <p>{books.length > 1 ? `${books.length} published books` : (books[0]?.title || 'The Breeze of the Forest')}</p>
         </div>
