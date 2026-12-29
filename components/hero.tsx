@@ -8,6 +8,8 @@ import { ArrowUpRight, X, Pause, Play, Volume2, VolumeX } from 'lucide-react'
 
 const bannerFont = Poppins({ subsets: ['latin'], weight: ['400', '500', '600', '700', '800'], display: 'swap' })
 
+const normalizeBookTitle = (title: string) => title.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim()
+
 const slides = [
   {
     title: 'The Breeze',
@@ -54,6 +56,7 @@ export function Hero() {
     return () => observer.disconnect()
   }, [])
   const [slideImages, setSlideImages] = useState<Record<string, string>>({})
+  const [bookPrices, setBookPrices] = useState<Record<string, string>>({})
   const [copy, setCopy] = useState<Record<string, string>>({})
   const [sampleOpen, setSampleOpen] = useState(false)
   const [pendingSample, setPendingSample] = useState<number | null>(null)
@@ -70,6 +73,22 @@ export function Hero() {
         }
         setSlideImages(map)
         setCopy(texts)
+      })
+      .catch(() => {})
+  }, [])
+
+  useEffect(() => {
+    fetch('/api/books', { cache: 'no-store' })
+      .then((response) => response.ok ? response.json() : Promise.reject())
+      .then((data) => {
+        const prices: Record<string, string> = {}
+        for (const book of (Array.isArray(data.books) ? data.books : [])) {
+          const price = Number(book.price)
+          if (typeof book.title === 'string' && Number.isFinite(price) && price > 0) {
+            prices[normalizeBookTitle(book.title)] = `${book.currency || 'RWF'} ${new Intl.NumberFormat('en-RW', { maximumFractionDigits: 2 }).format(price)}`
+          }
+        }
+        setBookPrices(prices)
       })
       .catch(() => {})
   }, [])
@@ -113,7 +132,10 @@ export function Hero() {
               <div className="sage-book-copy relative flex flex-1 flex-col px-4 pb-4">
                 <h3 className="text-[1.125rem] font-bold leading-tight tracking-tight text-white">{book.title} {book.accent}</h3>
                 <p className="sage-book-subtitle mt-2 text-[13px] font-medium leading-5">{book.subtitle}</p>
-                <div className="mt-auto grid grid-cols-2 gap-2 pt-4">
+                <div className="mt-auto flex justify-end pt-3">
+                  <span className="text-[13px] font-semibold tabular-nums text-[#ffdf80]">{bookPrices[normalizeBookTitle(`${book.title} ${book.accent}`)] || "Price at checkout"}</span>
+                </div>
+                <div className="grid grid-cols-2 gap-2 pt-3">
                   <button type="button" onClick={() => index === 0 ? setSampleOpen(true) : setPendingSample(index)} className="inline-flex min-h-10 items-center justify-center rounded-full border border-white/50 px-2 py-2 text-xs font-semibold text-white transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yellow-400">Read a Sample</button>
                   <a href={`/payment?book=${encodeURIComponent(`${book.title} ${book.accent}`)}`} className="inline-flex min-h-10 items-center justify-center gap-1 rounded-full bg-[#F4C542] px-2 py-2 text-xs font-semibold text-[#211e19] transition-colors hover:bg-[#E9B72D] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yellow-400">Order the Book <ArrowUpRight className="h-3.5 w-3.5 shrink-0" /></a>
                 </div>
