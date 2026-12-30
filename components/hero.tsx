@@ -206,7 +206,7 @@ export function Hero() {
                 <p className="text-sm italic text-neutral-500">Preview adapted from the opening chapters of the supplied manuscript. The full book continues the story of Mani and the animals of the forest.</p>
               </div>
               <div className="mt-6 flex flex-wrap items-center gap-3">
-                <a href="/payment" className="inline-flex items-center gap-2 rounded-full bg-[#F4C542] px-6 py-3 text-sm font-bold text-black hover:bg-[#EABF32]">Order the Book <ArrowUpRight className="h-4 w-4" /></a>
+                <a href="/payment?book=The%20Breeze%20of%20the%20Forest" className="inline-flex items-center gap-2 rounded-full bg-[#F4C542] px-6 py-3 text-sm font-bold text-black hover:bg-[#EABF32]">Order the Book <ArrowUpRight className="h-4 w-4" /></a>
                 <button type="button" onClick={() => setSampleOpen(false)} className="rounded-full border border-neutral-300 px-6 py-3 text-sm font-semibold text-black">Close Preview</button>
               </div>
             </div>
